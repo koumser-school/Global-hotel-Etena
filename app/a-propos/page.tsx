@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { HOTEL_CONFIG } from "@/app/config/hotel";
 
 export const metadata: Metadata = {
   title: "À propos | Global Hôtel Étena",
@@ -55,6 +56,8 @@ const services = [
 ];
 
 export default function AboutPage() {
+  const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
+
   return (
     <main className="bg-white text-[#242833]">
       {/* HERO */}
@@ -278,38 +281,47 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+                                                              {/* LOCALISATION ET CTA FINAL */}
+      <section className="bg-white px-6 py-20">
+        <div className="mx-auto max-w-4xl text-center">
 
-      {/* LOCALISATION */}
-      <section className="bg-[#06265C] px-6 py-20 text-white lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-[#D5B878]">
-              Notre emplacement
-            </p>
+          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+            Global Hôtel Étena
+          </span>
 
-            <h2 className="text-3xl font-bold sm:text-4xl">
-              Retrouvez-nous à N'Djamena
-            </h2>
+          <h2 className="mt-5 text-3xl font-bold text-[#06265C] md:text-4xl">
+            Retrouvez-nous à N'Djamena
+          </h2>
 
-            <p className="mt-5 max-w-2xl leading-8 text-white/75">
-              Étena, à droite après le péage, N'Djamena, Tchad.
-            </p>
-          </div>
+          <p className="mt-6 text-lg font-semibold text-[#06265C]">
+            Étena, à droite après le péage, N'Djamena, Tchad
+          </p>
 
-          <div className="flex flex-wrap gap-4">
-            <Link
-              href="/contact"
-              className="rounded-sm bg-[#C6A15B] px-7 py-4 text-sm font-bold text-[#06265C] transition hover:bg-white"
-            >
-              Voir nos coordonnées
-            </Link>
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-gray-600">
+            Situé dans le quartier Étena à N'Djamena, Global Hôtel Étena
+            vous accueille dans un cadre dédié au confort et à l'hospitalité.
+            Notre équipe reste à votre disposition pour vous renseigner
+            et vous accompagner dans la préparation de votre séjour.
+          </p>
+
+          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
 
             <Link
               href="/reservation"
-              className="rounded-sm border border-white/60 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-[#06265C]"
+              className="rounded-md bg-[#06265C] px-8 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
             >
               Réserver maintenant
             </Link>
+
+            <a
+              href={`https://wa.me/${whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md border border-[#06265C]/30 px-8 py-4 font-semibold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
+            >
+              Contacter sur WhatsApp
+            </a>
+
           </div>
         </div>
       </section>

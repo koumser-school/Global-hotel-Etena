@@ -3,45 +3,98 @@ import Image from "next/image";
 import Link from "next/link";
 import { HOTEL_CONFIG, PUBLIC_NAV_ITEMS } from "@/app/config/hotel";
 
+import {
+  FaPhoneAlt,
+  FaMapMarkerAlt,
+  FaWhatsapp,
+  FaFacebookF,
+  FaInstagram,
+} from "react-icons/fa";
+
+const facebookUrl =
+  "https://www.facebook.com/profile.php?id=61586310646591";
+
+const mapUrl = "https://maps.app.goo.gl/zTa3p3Di8fExKZFG6";
+
+const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
+
+const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="mt-auto bg-hotel-blue text-white">
 
-      {/* Partie principale */}
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      {/* PARTIE PRINCIPALE */}
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-5 py-8 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:py-9 lg:grid-cols-4 lg:gap-6">
 
-        {/* Identité de l'hôtel */}
-        <div className="space-y-5">
+        {/* IDENTITÉ DE L'HÔTEL */}
+        <div className="space-y-3">
+
           <Link href="/" className="inline-block">
             <Image
               src="/images/branding/logo-global-hotel.jpg"
               alt="Logo Global Hôtel Étena"
               width={150}
               height={100}
-              className="h-20 w-auto object-contain"
+              className="h-16 w-auto object-contain"
             />
           </Link>
 
           <div className="h-px w-16 bg-hotel-silver" />
 
-          <p className="max-w-xs text-sm leading-7 text-white/85">
+          <p className="max-w-xs text-sm leading-6 text-white/85">
             {HOTEL_CONFIG.tagline}
           </p>
 
-          <p className="text-xs leading-6 text-white/60">
+          <p className="text-xs leading-5 text-white/60">
             {HOTEL_CONFIG.disclaimer}
           </p>
+
+          {/* RÉSEAUX SOCIAUX */}
+          <div className="flex items-center gap-3 pt-2">
+
+            <Link
+              href={facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook Global Hôtel Étena"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-hotel-silver hover:bg-hotel-silver hover:text-hotel-blue"
+            >
+              <FaFacebookF className="h-4 w-4" />
+            </Link>
+
+            <span
+              aria-label="Instagram : compte à renseigner"
+              title="Compte Instagram à renseigner"
+              className="flex h-9 w-9 cursor-default items-center justify-center rounded-full border border-white/20 text-white/50"
+            >
+              <FaInstagram className="h-4 w-4" />
+            </span>
+
+            <Link
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Global Hôtel Étena"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-hotel-silver hover:bg-hotel-silver hover:text-hotel-blue"
+            >
+              <FaWhatsapp className="h-4 w-4" />
+            </Link>
+
+          </div>
         </div>
 
-        {/* Navigation */}
-        <div className="space-y-5">
+        {/* NAVIGATION */}
+        <div className="space-y-3">
+
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-hotel-silver">
             Navigation
           </h3>
 
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+
             {PUBLIC_NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link
@@ -52,55 +105,99 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+
           </ul>
         </div>
 
-        {/* Coordonnées */}
-        <div className="space-y-5">
+        {/* COORDONNÉES */}
+        <div className="space-y-3">
+
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-hotel-silver">
             Nous trouver
           </h3>
 
-          <div className="space-y-4 text-sm leading-7 text-white/85">
-            <p>{HOTEL_CONFIG.locationLabel}</p>
+          <div className="space-y-4 text-sm leading-6 text-white/85">
 
-            <div>
-              <p className="mb-1 text-xs uppercase tracking-wider text-hotel-silver">
+            {/* ADRESSE */}
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 transition-colors hover:text-hotel-silver"
+            >
+              <FaMapMarkerAlt className="mt-1 h-5 w-5 shrink-0 text-hotel-silver" />
+
+              <span>{HOTEL_CONFIG.locationLabel}</span>
+            </a>
+
+            {/* TÉLÉPHONE */}
+            <div className="space-y-1">
+
+              <p className="text-xs uppercase tracking-wider text-hotel-silver">
                 Téléphone
               </p>
 
               <a
                 href={HOTEL_CONFIG.phoneHref}
-                className="transition-colors hover:text-hotel-silver"
+                className="flex items-center gap-3 transition-colors hover:text-hotel-silver"
               >
-                {HOTEL_CONFIG.phoneDisplay}
+                <FaPhoneAlt className="h-4 w-4 shrink-0 text-hotel-silver" />
+
+                <span>{HOTEL_CONFIG.phoneDisplay}</span>
               </a>
+
             </div>
+
+            {/* WHATSAPP */}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 transition-colors hover:text-hotel-silver"
+            >
+              <FaWhatsapp className="h-5 w-5 shrink-0 text-hotel-silver" />
+
+              <span>Nous contacter sur WhatsApp</span>
+            </a>
+
           </div>
         </div>
 
-        {/* Réservation */}
-        <div className="space-y-5">
+        {/* RÉSERVATION */}
+        <div className="space-y-3">
+
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-hotel-silver">
             Votre séjour
           </h3>
 
-          <p className="text-sm leading-7 text-white/80">
+          <p className="text-sm leading-6 text-white/80">
             Découvrez notre établissement et contactez-nous pour préparer votre séjour.
           </p>
 
           <Link
             href="/reservation"
-            className="inline-flex items-center justify-center rounded-lg border border-hotel-silver bg-hotel-silver px-6 py-3 text-sm font-semibold text-hotel-blue transition-all duration-300 hover:bg-white hover:border-white"
+            className="inline-flex items-center justify-center rounded-lg border border-hotel-silver bg-hotel-silver px-4 py-2.5 text-xs font-semibold text-hotel-blue transition-all duration-300 hover:border-white hover:bg-white"
           >
             Faire une réservation
           </Link>
+
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 pt-2 text-xs text-white/70 transition-colors hover:text-hotel-silver"
+          >
+            <FaMapMarkerAlt className="h-4 w-4" />
+            Voir notre localisation
+          </a>
+
         </div>
       </div>
 
-      {/* Bas du Footer */}
+      {/* BAS DU FOOTER */}
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-center sm:flex-row sm:text-left">
+
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-3 text-center sm:flex-row sm:px-6 sm:text-left">
 
           <p className="text-xs text-white/60">
             © {currentYear} {HOTEL_CONFIG.name}. Tous droits réservés.

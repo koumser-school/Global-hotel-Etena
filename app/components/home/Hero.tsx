@@ -1,10 +1,9 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[650px] items-center overflow-hidden">
+    <section className="relative flex min-h-[520px] items-center overflow-hidden">
       {/* Image d'arrière-plan */}
       <Image
         src="/images/hotel/hotel.jpg"
@@ -19,7 +18,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-hotel-blue/65" />
 
       {/* Contenu principal */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16">
         <div className="max-w-3xl">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-hotel-silver">
             Bienvenue au Global Hôtel Étena

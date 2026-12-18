@@ -1,13 +1,17 @@
+
 @import "tailwindcss";
 
 @theme {
+  /* Identité visuelle Global Hôtel Étena */
   --color-hotel-blue: #06265C;
   --color-hotel-blue-light: #0B3B78;
+  --color-hotel-gold: #C6A15B;
   --color-hotel-silver: #C7CCD5;
   --color-hotel-white: #FFFFFF;
   --color-hotel-cream: #F7F8FA;
   --color-hotel-charcoal: #242833;
 
+  /* Typographies */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-playfair);
@@ -16,14 +20,64 @@
 :root {
   --background: #F7F8FA;
   --foreground: #242833;
+
+  --hotel-primary: #06265C;
+  --hotel-secondary: #0B3B78;
+  --hotel-accent: #C6A15B;
+  --hotel-border: #C7CCD5;
+  --hotel-surface: #FFFFFF;
+  --hotel-muted: #F7F8FA;
 }
 
+/* Défilement fluide */
 html {
   scroll-behavior: smooth;
 }
 
+/* Style général */
 body {
+  min-height: 100vh;
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Sélection du texte */
+::selection {
+  background-color: var(--hotel-primary);
+  color: var(--hotel-surface);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+}
+
+/* Liens */
+a {
+  text-decoration: none;
+}
+
+/* Boutons et liens interactifs */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Accessibilité : réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
