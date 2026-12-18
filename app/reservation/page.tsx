@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { HOTEL_CONFIG } from "@/app/config/hotel";
 
 export default function ReservationPage() {
@@ -17,16 +17,18 @@ export default function ReservationPage() {
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [today, setToday] = useState("");
 
-  // Date actuelle au format YYYY-MM-DD
-  const currentDate = new Date();
+  // Calcul de la date actuelle après le chargement du composant
+  useEffect(() => {
+    const currentDate = new Date();
 
-  const today = new Date(
-    currentDate.getTime() -
-      currentDate.getTimezoneOffset() * 60000
-  )
-    .toISOString()
-    .slice(0, 10);
+    const year = currentDate.getFullYear();
+    const month = String(currentDate.getMonth() + 1).padStart(2, "0");
+    const day = String(currentDate.getDate()).padStart(2, "0");
+
+    setToday(`${year}-${month}-${day}`);
+  }, []);
 
   // Traitement du formulaire
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -34,6 +36,12 @@ export default function ReservationPage() {
 
     setError("");
     setWhatsappUrl("");
+
+    // Vérifier que la date actuelle est disponible
+    if (!today) {
+      setError("Veuillez patienter quelques instants et réessayer.");
+      return;
+    }
 
     // Vérifier la date d'arrivée
     if (checkIn < today) {
@@ -255,7 +263,7 @@ Merci de me communiquer vos disponibilités et vos tarifs.
                     id="res-checkin"
                     type="date"
                     required
-                    min={today}
+                    min={today || undefined}
                     value={checkIn}
                     onChange={(e) => {
                       setCheckIn(e.target.value);
@@ -283,7 +291,7 @@ Merci de me communiquer vos disponibilités et vos tarifs.
                     id="res-checkout"
                     type="date"
                     required
-                    min={checkIn || today}
+                    min={checkIn || today || undefined}
                     value={checkOut}
                     onChange={(e) => setCheckOut(e.target.value)}
                     className="w-full rounded-lg border border-hotel-silver bg-hotel-cream/50 px-4 py-3 text-sm outline-none focus:border-hotel-blue"
@@ -487,7 +495,7 @@ Merci de me communiquer vos disponibilités et vos tarifs.
 
           </div>
 
-          {/* IMAGE : OCCUPE L'ESPACE RESTANT */}
+          {/* IMAGE COMPLÉMENTAIRE */}
           <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-2xl border border-hotel-silver/50 bg-white shadow-lg">
 
             <Image

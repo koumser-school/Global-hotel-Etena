@@ -21,7 +21,7 @@ const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
 const whatsappUrl = `https://wa.me/${whatsappNumber}`;
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const currentYear = 2026;
 
   return (
     <footer className="mt-auto bg-hotel-blue text-white">
