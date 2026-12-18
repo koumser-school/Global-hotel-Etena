@@ -25,13 +25,11 @@ export function Footer() {
 
   return (
     <footer className="mt-auto bg-hotel-blue text-white">
-
       {/* PARTIE PRINCIPALE */}
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-7 px-5 py-8 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:py-9 lg:grid-cols-4 lg:gap-6">
 
         {/* IDENTITÉ DE L'HÔTEL */}
         <div className="space-y-3">
-
           <Link href="/" className="inline-block">
             <Image
               src="/images/branding/logo-global-hotel.jpg"
@@ -48,13 +46,15 @@ export function Footer() {
             {HOTEL_CONFIG.tagline}
           </p>
 
-          <p className="text-xs leading-5 text-white/60">
-            {HOTEL_CONFIG.disclaimer}
+          {/* INFORMATIONS SUR LES TARIFS */}
+          <p className="text-xs leading-5 text-white/70">
+            Découvrez nos chambres et nos prestations. Contactez notre équipe
+            pour connaître nos tarifs actualisés, vérifier les disponibilités
+            et préparer votre séjour en toute sérénité.
           </p>
 
           {/* RÉSEAUX SOCIAUX */}
           <div className="flex items-center gap-3 pt-2">
-
             <Link
               href={facebookUrl}
               target="_blank"
@@ -82,19 +82,16 @@ export function Footer() {
             >
               <FaWhatsapp className="h-4 w-4" />
             </Link>
-
           </div>
         </div>
 
         {/* NAVIGATION */}
         <div className="space-y-3">
-
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-hotel-silver">
             Navigation
           </h3>
 
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-
             {PUBLIC_NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <Link
@@ -105,19 +102,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-
           </ul>
         </div>
 
         {/* COORDONNÉES */}
         <div className="space-y-3">
-
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-hotel-silver">
             Nous trouver
           </h3>
 
           <div className="space-y-4 text-sm leading-6 text-white/85">
-
             {/* ADRESSE */}
             <a
               href={mapUrl}
@@ -126,13 +120,11 @@ export function Footer() {
               className="flex items-start gap-3 transition-colors hover:text-hotel-silver"
             >
               <FaMapMarkerAlt className="mt-1 h-5 w-5 shrink-0 text-hotel-silver" />
-
               <span>{HOTEL_CONFIG.locationLabel}</span>
             </a>
 
             {/* TÉLÉPHONE */}
             <div className="space-y-1">
-
               <p className="text-xs uppercase tracking-wider text-hotel-silver">
                 Téléphone
               </p>
@@ -142,10 +134,8 @@ export function Footer() {
                 className="flex items-center gap-3 transition-colors hover:text-hotel-silver"
               >
                 <FaPhoneAlt className="h-4 w-4 shrink-0 text-hotel-silver" />
-
                 <span>{HOTEL_CONFIG.phoneDisplay}</span>
               </a>
-
             </div>
 
             {/* WHATSAPP */}
@@ -156,16 +146,13 @@ export function Footer() {
               className="flex items-center gap-3 transition-colors hover:text-hotel-silver"
             >
               <FaWhatsapp className="h-5 w-5 shrink-0 text-hotel-silver" />
-
               <span>Nous contacter sur WhatsApp</span>
             </a>
-
           </div>
         </div>
 
         {/* RÉSERVATION */}
         <div className="space-y-3">
-
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-hotel-silver">
             Votre séjour
           </h3>
@@ -190,15 +177,12 @@ export function Footer() {
             <FaMapMarkerAlt className="h-4 w-4" />
             Voir notre localisation
           </a>
-
         </div>
       </div>
 
       {/* BAS DU FOOTER */}
       <div className="border-t border-white/15">
-
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-3 text-center sm:flex-row sm:px-6 sm:text-left">
-
           <p className="text-xs text-white/60">
             © {currentYear} {HOTEL_CONFIG.name}. Tous droits réservés.
           </p>
@@ -206,10 +190,8 @@ export function Footer() {
           <p className="text-xs tracking-wide text-white/60">
             Hospitalité • Confort • Excellence
           </p>
-
         </div>
       </div>
-
     </footer>
   );
 }
