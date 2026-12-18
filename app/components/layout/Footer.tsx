@@ -14,7 +14,8 @@ import {
 const facebookUrl =
   "https://www.facebook.com/profile.php?id=61586310646591";
 
-const mapUrl = "https://maps.app.goo.gl/zTa3p3Di8fExKZFG6";
+const mapUrl =
+  "https://www.google.com/maps/search/?api=1&query=Global+Hotel+Etena+N%27Djamena+Tchad";
 
 const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
 
