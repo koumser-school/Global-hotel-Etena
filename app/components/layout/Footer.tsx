@@ -14,6 +14,9 @@ import {
 const facebookUrl =
   "https://www.facebook.com/profile.php?id=61586310646591";
 
+  const instagramUrl =
+  "https://www.instagram.com/global_hotel_etena?cnvx=ZGV0M2todWVjZjU5";
+
 const mapUrl =
   "https://www.google.com/maps/search/?api=1&query=Global+Hotel+Etena+N%27Djamena+Tchad";
 
@@ -66,13 +69,16 @@ export function Footer() {
               <FaFacebookF className="h-4 w-4" />
             </Link>
 
-            <span
-              aria-label="Instagram : compte à renseigner"
-              title="Compte Instagram à renseigner"
-              className="flex h-9 w-9 cursor-default items-center justify-center rounded-full border border-white/20 text-white/50"
-            >
-              <FaInstagram className="h-4 w-4" />
-            </span>
+            <Link
+  href={instagramUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Instagram Global Hôtel Étena"
+  title="Suivez Global Hôtel Étena sur Instagram"
+  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition-all duration-300 hover:border-hotel-silver hover:bg-hotel-silver hover:text-hotel-blue"
+>
+  <FaInstagram className="h-4 w-4" />
+</Link>
 
             <Link
               href={whatsappUrl}
