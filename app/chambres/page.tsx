@@ -5,272 +5,379 @@ import Link from "next/link";
 import { HOTEL_CONFIG } from "@/app/config/hotel";
 
 export const metadata: Metadata = {
-  title: "Nos chambres | Global Hôtel Étena",
+  title: "Nos chambres et suites | Global Hôtel Étena",
   description:
-    "Découvrez les chambres de Global Hôtel Étena à N'Djamena, au Tchad. Consultez notre galerie et contactez-nous pour connaître les tarifs.",
+    "Découvrez les chambres VIP et les suites de Global Hôtel Étena à N'Djamena. Consultez les équipements, les tarifs par nuit et préparez votre séjour.",
 };
 
-const roomImages = [
+const roomCategories = [
   {
-    src: "/images/chambre/chambre1.jpg",
-    alt: "Chambre de Global Hôtel Étena",
+    id: "vip",
+    name: "Chambre VIP",
+    subtitle: "Un espace agréable pour votre séjour",
+    price: "30 000",
+    capacity: "1 à 2 personnes",
+    description:
+      "Profitez d'un espace de séjour pensé pour votre repos et votre confort. La chambre VIP dispose des équipements essentiels pour vos déplacements professionnels ou personnels.",
+    features: [
+      "Grand lit double",
+      "Climatisation",
+      "Wi-Fi gratuit",
+      "Espace bureau",
+    ],
+    images: [
+      {
+        src: "/images/chambre/chambre1.jpg",
+        alt: "Chambre VIP de Global Hôtel Étena",
+      },
+      {
+        src: "/images/chambre/chambre2.jpg",
+        alt: "Vue intérieure de la chambre VIP",
+      },
+      {
+        src: "/images/chambre/chambre3.jpg",
+        alt: "Aménagement de la chambre VIP",
+      },
+    ],
   },
   {
-    src: "/images/chambre/chambre2.jpg",
-    alt: "Vue intérieure d'une chambre de l'hôtel",
-  },
-  {
-    src: "/images/chambre/chambre3.jpg",
-    alt: "Aménagement intérieur d'une chambre",
-  },
-  {
-    src: "/images/chambre/chambre5.jpg",
-    alt: "Espace de chambre de Global Hôtel Étena",
-  },
-  {
-    src: "/images/chambre/chambre6.jpg",
-    alt: "Vue d'une chambre de l'établissement",
-  },
-  {
-    src: "/images/chambre/chambre7.jpg",
-    alt: "Autre vue des chambres de l'hôtel",
+    id: "suite",
+    name: "Suite",
+    subtitle: "Un espace supplémentaire pour votre confort",
+    price: "40 000",
+    capacity: "1 à 2 personnes",
+    description:
+      "La suite offre un cadre de séjour plus spacieux, associant un espace de repos et un salon aménagé avec des fauteuils, pour profiter d'un environnement confortable.",
+    features: [
+      "Lit double premium",
+      "Salon avec fauteuils",
+      "Climatisation",
+      "Wi-Fi gratuit",
+    ],
+    images: [
+      {
+        src: "/images/chambre/chambre5.jpg",
+        alt: "Suite de Global Hôtel Étena",
+      },
+      {
+        src: "/images/chambre/chambre6.jpg",
+        alt: "Vue intérieure de la suite",
+      },
+      {
+        src: "/images/chambre/chambre7.jpg",
+        alt: "Aménagement de la suite",
+      },
+    ],
   },
 ];
 
 export default function ChambresPage() {
+  const phoneNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
+
   return (
     <main className="bg-white text-[#242833]">
+
       {/* HERO */}
-      <section className="relative flex min-h-[460px] items-center overflow-hidden">
+      <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#06265C]">
         <Image
           src="/images/chambre/chambre1.jpg"
-          alt="Chambre de Global Hôtel Étena"
+          alt="Chambre VIP de Global Hôtel Étena à N'Djamena"
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
 
-        <div className="absolute inset-0 bg-[#061A3D]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#041936]/95 via-[#06265C]/75 to-[#06265C]/25" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 text-white">
-          <span className="mb-5 inline-block text-sm font-semibold uppercase tracking-[0.3em] text-[#D8B66B]">
-            Global Hôtel Étena
-          </span>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 lg:px-10">
+          <div className="max-w-3xl">
 
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Nos chambres, votre espace de tranquillité
-          </h1>
+            <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-[#D5B878]">
+              Hébergement · Global Hôtel Étena
+            </p>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-white/85 md:text-lg">
-            Découvrez les espaces de séjour de Global Hôtel Étena et
-            préparez votre prochaine expérience à N&apos;Djamena.
-          </p>
+            <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+              Des espaces pensés pour votre confort.
+            </h1>
 
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link
-              href="/reservation"
-              className="rounded-md bg-[#C6A15B] px-7 py-4 font-semibold text-[#06265C] transition hover:bg-[#d8b875]"
-            >
-              Réserver une chambre
-            </Link>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
+              Découvrez nos chambres VIP et nos suites,
+              et choisissez l'espace qui correspond à vos
+              envies pour votre séjour à N'Djamena.
+            </p>
 
-            <a
-              href={`tel:${HOTEL_CONFIG.phoneDisplay.replace(/\s/g, "")}`}
-              className="rounded-md border border-white/70 px-7 py-4 font-semibold text-white transition hover:bg-white hover:text-[#06265C]"
-            >
-              Nous contacter
-            </a>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link
+                href="/reservation"
+                className="rounded-sm bg-[#C6A15B] px-7 py-4 text-sm font-bold text-[#06265C] transition hover:bg-white"
+              >
+                Réserver une chambre
+              </Link>
+
+              <a
+                href={`tel:${HOTEL_CONFIG.phoneDisplay.replace(/\s/g, "")}`}
+                className="rounded-sm border border-white/70 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-[#06265C]"
+              >
+                Nous contacter
+              </a>
+            </div>
+
           </div>
         </div>
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Votre séjour
-          </span>
 
-          <h2 className="mt-4 text-3xl font-bold text-[#06265C] md:text-4xl">
-            Découvrez nos espaces de séjour
+          <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#A78342]">
+            Votre espace de séjour
+          </p>
+
+          <h2 className="mt-4 text-3xl font-bold text-[#06265C] sm:text-4xl">
+            Trouvez la chambre qui vous correspond
           </h2>
 
           <p className="mt-6 text-base leading-8 text-gray-600">
-            À Global Hôtel Étena, nous souhaitons offrir à chaque visiteur
-            un cadre agréable pour son séjour. Découvrez les différentes
-            vues de nos chambres à travers notre galerie photographique.
+            Que vous soyez en déplacement professionnel ou en séjour
+            personnel, Global Hôtel Étena vous propose différentes
+            catégories d'hébergement. Découvrez leurs caractéristiques,
+            leurs équipements et leurs tarifs.
           </p>
+
         </div>
       </section>
 
-      {/* GALERIE DES CHAMBRES */}
-      <section className="bg-[#F7F8FA] px-6 py-20">
+      {/* CATÉGORIES DE CHAMBRES */}
+      <section className="bg-[#F7F8FA] px-6 py-24 lg:px-10">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div>
-              <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-                Galerie photographique
-              </span>
 
-              <h2 className="mt-3 text-3xl font-bold text-[#06265C] md:text-4xl">
-                Nos chambres en images
-              </h2>
-            </div>
+          <div className="mb-14 text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#A78342]">
+              Nos hébergements
+            </p>
 
-            <p className="max-w-md leading-7 text-gray-600">
-              Explorez les photos de nos chambres et contactez notre équipe
-              pour obtenir les informations correspondant à votre séjour.
+            <h2 className="mt-4 text-3xl font-bold text-[#06265C] sm:text-4xl">
+              Découvrez nos catégories
+            </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl leading-8 text-gray-600">
+              Chaque catégorie dispose de ses propres caractéristiques
+              pour vous accompagner tout au long de votre séjour.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {roomImages.map((room, index) => (
-              <div
-                key={room.src}
-                className="group overflow-hidden rounded-xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+          <div className="space-y-12">
+            {roomCategories.map((room, index) => (
+              <article
+                key={room.id}
+                id={room.id}
+                className="overflow-hidden rounded-sm border border-gray-200 bg-white shadow-sm"
               >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={room.src}
-                    alt={room.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
+                <div className="grid lg:grid-cols-2">
 
-                <div className="flex items-center justify-between px-5 py-4">
-                  <h3 className="font-semibold text-[#06265C]">
-                    Chambre – Vue {index + 1}
-                  </h3>
+                  {/* PHOTOGRAPHIES */}
+                  <div className="grid grid-cols-2 gap-2 bg-[#F7F8FA] p-2">
+                    {room.images.map((image, imageIndex) => (
+                      <div
+                        key={image.src}
+                        className={`relative overflow-hidden ${
+                          imageIndex === 0
+                            ? "col-span-2 aspect-[16/9]"
+                            : "aspect-[4/3]"
+                        }`}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover transition duration-700 hover:scale-105"
+                        />
+                      </div>
+                    ))}
+                  </div>
 
-                  <span className="text-sm font-medium text-[#C6A15B]">
-                    Global Hôtel Étena
-                  </span>
+                  {/* INFORMATIONS */}
+                  <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
+
+                    <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#A78342]">
+                      {index === 0 ? "Confort et fonctionnalité" : "Espace et détente"}
+                    </p>
+
+                    <h3 className="mt-4 text-3xl font-bold text-[#06265C] sm:text-4xl">
+                      {room.name}
+                    </h3>
+
+                    <p className="mt-2 text-base font-medium text-gray-500">
+                      {room.subtitle}
+                    </p>
+
+                    <p className="mt-6 leading-8 text-gray-600">
+                      {room.description}
+                    </p>
+
+                    <div className="mt-7 border-y border-gray-200 py-6">
+
+                      <p className="text-sm font-bold uppercase tracking-wider text-[#06265C]">
+                        Équipements et caractéristiques
+                      </p>
+
+                      <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+                        {room.features.map((feature) => (
+                          <li
+                            key={feature}
+                            className="flex items-center gap-3 text-sm text-gray-600"
+                          >
+                            <span
+                              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#C6A15B]/15 text-[#A78342]"
+                              aria-hidden="true"
+                            >
+                              ✓
+                            </span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+
+                    </div>
+
+                    <div className="mt-7 flex flex-wrap items-end justify-between gap-5">
+
+                      <div>
+                        <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                          Tarif par nuit
+                        </p>
+
+                        <p className="mt-2 text-3xl font-bold text-[#06265C]">
+                          {room.price}{" "}
+                          <span className="text-base font-semibold">
+                            FCFA
+                          </span>
+                        </p>
+
+                        <p className="mt-2 text-sm text-gray-500">
+                          {room.capacity}
+                        </p>
+                      </div>
+
+                      <Link
+                        href="/reservation"
+                        className="rounded-sm bg-[#06265C] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#0B3B78]"
+                      >
+                        Réserver
+                      </Link>
+
+                    </div>
+
+                  </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
+
+          <p className="mt-8 text-center text-sm leading-7 text-gray-500">
+            Tarifs indiqués par nuit. Disponibilité et conditions de séjour
+            à confirmer auprès de notre équipe.
+          </p>
+
         </div>
       </section>
 
-      {/* CONFORT ET INFORMATIONS */}
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="relative min-h-[340px] overflow-hidden rounded-xl">
+      {/* CONFORT ET SERVICES */}
+      <section className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+
+          <div className="relative min-h-[380px] overflow-hidden rounded-sm">
             <Image
               src="/images/chambre/chambre7.jpg"
-              alt="Vue intérieure d'une chambre de Global Hôtel Étena"
+              alt="Espace intérieur d'une suite de Global Hôtel Étena"
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
           </div>
 
           <div>
-            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-              Votre expérience
-            </span>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-[#06265C] md:text-4xl">
-              Préparez un séjour qui vous ressemble
+            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#A78342]">
+              Votre confort au quotidien
+            </p>
+
+            <h2 className="mt-4 text-3xl font-bold leading-tight text-[#06265C] sm:text-4xl">
+              Un séjour dans un cadre agréable
             </h2>
 
             <p className="mt-6 leading-8 text-gray-600">
-              Chaque séjour répond à des besoins différents. Notre équipe
-              est à votre disposition pour vous renseigner sur les chambres,
-              leurs caractéristiques, les équipements disponibles et les
-              conditions de réservation.
+              Chez Global Hôtel Étena, nous accordons une attention
+              particulière au confort de nos clients. Nos chambres
+              disposent de la climatisation et du Wi-Fi gratuit pour
+              accompagner vos moments de repos et vos activités.
             </p>
 
             <p className="mt-4 leading-8 text-gray-600">
-              N&apos;hésitez pas à nous contacter avant votre arrivée afin
-              d&apos;obtenir les informations nécessaires et de préparer
-              votre séjour dans les meilleures conditions.
+              Notre équipe reste disponible pour vous renseigner
+              sur les chambres, les disponibilités et les conditions
+              de réservation.
             </p>
 
             <Link
-              href="/reservation"
-              className="mt-8 inline-flex rounded-md bg-[#06265C] px-7 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
+              href="/contact"
+              className="mt-8 inline-flex items-center gap-3 text-sm font-bold text-[#A78342] transition hover:text-[#06265C]"
             >
-              Demander une réservation
+              Besoin d'informations ?
+              <span aria-hidden="true">→</span>
             </Link>
+
           </div>
         </div>
       </section>
+                                            
+{/* CTA FINAL */}
+<section className="bg-white px-6 py-20 lg:px-10">
+  <div className="mx-auto max-w-4xl text-center">
 
-      {/* TARIFS */}
-      <section className="bg-[#F7F8FA] px-6 py-20">
-        <div className="mx-auto max-w-5xl">
-          <div className="rounded-2xl border border-[#C6A15B]/40 bg-white p-8 shadow-sm md:p-12">
-            <div className="mx-auto max-w-3xl text-center">
-              <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-                Informations tarifaires
-              </span>
+    <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#A78342]">
+      Global Hôtel Étena · N'Djamena
+    </p>
 
-              <h2 className="mt-4 text-3xl font-bold text-[#06265C] md:text-4xl">
-                Tarifs de nos chambres
-              </h2>
+    <h2 className="mt-5 text-3xl font-bold leading-tight text-[#06265C] sm:text-4xl">
+      Préparez votre prochain séjour
+    </h2>
 
-              <p className="mt-6 leading-8 text-gray-600">
-                Nos tarifs seront présentés ici après confirmation des
-                différentes catégories de chambres et des prix officiels
-                auprès de l&apos;hôtel.
-              </p>
+    <p className="mx-auto mt-5 max-w-2xl leading-8 text-gray-600">
+      Choisissez votre catégorie de chambre et contactez notre
+      équipe pour organiser votre séjour à Global Hôtel Étena.
+    </p>
 
-              <div className="mt-8 rounded-lg bg-[#F7F8FA] p-6">
-                <p className="font-semibold text-[#06265C]">
-                  Vous souhaitez connaître nos tarifs ?
-                </p>
+    <div className="mt-9 flex flex-wrap justify-center gap-4">
 
-                <p className="mt-2 text-sm leading-7 text-gray-600">
-                  Contactez directement notre équipe pour obtenir les
-                  informations tarifaires et les disponibilités.
-                </p>
+      <Link
+        href="/reservation"
+        className="rounded-sm bg-[#06265C] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#0B3B78]"
+      >
+        Réserver maintenant
+      </Link>
 
-                <a
-                  href={`https://wa.me/${HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex rounded-md bg-[#C6A15B] px-7 py-4 font-semibold text-[#06265C] transition hover:bg-[#d8b875]"
-                >
-                  Demander les tarifs sur WhatsApp
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <a
+        href={`https://wa.me/${phoneNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded-sm border border-[#06265C]/30 px-8 py-4 text-sm font-bold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
+      >
+        Contacter sur WhatsApp
+      </a>
 
-      {/* CTA FINAL */}
-      <section className="bg-white px-6 pt-20 pb-8 text-center">
-        <div className="mx-auto max-w-3xl">
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Global Hôtel Étena
-          </span>
+    </div>
 
-          <h2 className="mt-4 text-3xl font-bold text-[#06265C] md:text-4xl">
-            Votre prochain séjour commence ici
-          </h2>
+    <p className="mt-8 text-sm text-gray-500">
+      Étena, à droite après le péage, N'Djamena, Tchad
+    </p>
 
-          <p className="mt-5 leading-8 text-gray-600">
-            Contactez notre équipe pour préparer votre séjour à N&apos;Djamena.
-            Nous serons heureux de vous renseigner.
-          </p>
+  </div>
+</section>
 
-          <Link
-            href="/reservation"
-            className="mt-8 inline-flex rounded-md bg-[#C6A15B] px-8 py-4 font-bold text-[#06265C] transition hover:bg-[#d8b875]"
-          >
-            Accéder à la réservation
-          </Link>
-
-          <p className="mt-6 text-sm text-gray-600">
-            Étena, à droite après le péage, N&apos;Djamena, Tchad
-          </p>
-        </div>
-      </section>
     </main>
   );
 }

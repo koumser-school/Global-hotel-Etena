@@ -11,18 +11,18 @@ import {
   FaFacebookF,
   FaInstagram,
   FaMapMarkerAlt,
+  FaArrowRight,
+  FaPaperPlane,
 } from "react-icons/fa";
 
 import { SiGooglemaps } from "react-icons/si";
-
 import { HOTEL_CONFIG } from "@/app/config/hotel";
-
-/* =====================================================
-   CONFIGURATION DES CONTACTS
-===================================================== */
 
 const facebookUrl =
   "https://www.facebook.com/profile.php?id=61586310646591";
+
+const instagramUrl =
+  "https://www.instagram.com/global_hotel_etena?cnvx=ZGV0M2todWVjZjU5";
 
 const mapUrl =
   "https://www.google.com/maps/search/?api=1&query=Global+Hotel+Etena+N%27Djamena+Tchad";
@@ -30,12 +30,7 @@ const mapUrl =
 const mapAddress =
   "Global Hôtel Étena, Étena, N'Djamena, Tchad";
 
-const whatsappNumber =
-  HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
-
-/* =====================================================
-   PAGE CONTACT
-===================================================== */
+const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
 
 export default function ContactPage() {
   const [fullName, setFullName] = useState("");
@@ -44,10 +39,6 @@ export default function ContactPage() {
   const [subject, setSubject] = useState("Demande d'information");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-
-  /* =====================================================
-     ENVOI DU FORMULAIRE VERS WHATSAPP
-  ===================================================== */
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -70,31 +61,28 @@ Bonjour Global Hôtel Étena,
 
 Je vous contacte depuis votre site web.
 
-Nom : ${fullName}
-Téléphone : ${phone}
-E-mail : ${email || "Non renseigné"}
+Nom : ${fullName.trim()}
+Téléphone : ${phone.trim()}
+E-mail : ${email.trim() || "Non renseigné"}
 Sujet : ${subject}
 
 Message :
-${message}
+${message.trim()}
     `.trim();
 
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       whatsappMessage
     )}`;
 
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <main className="bg-white">
+    <main className="overflow-hidden bg-white">
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
+      {/* HERO */}
 
-      <section className="relative flex min-h-[420px] items-center justify-center overflow-hidden">
-
+      <section className="relative flex min-h-[420px] items-center justify-center overflow-hidden md:min-h-[480px]">
         <Image
           src="/images/hotel/hotel3.jpg"
           alt="Global Hôtel Étena à N'Djamena"
@@ -104,13 +92,14 @@ ${message}
           className="object-cover"
         />
 
-        <div className="absolute inset-0 bg-[#06265C]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061D48]/90 via-[#06265C]/75 to-[#06265C]/50" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center">
-
-          <p className="mb-5 text-sm font-bold uppercase tracking-[0.3em] text-[#C6A15B]">
+          <span className="inline-block text-xs font-semibold uppercase tracking-[0.3em] text-[#D8B66D] sm:text-sm">
             Global Hôtel Étena
-          </p>
+          </span>
+
+          <div className="mx-auto my-6 h-[2px] w-16 bg-[#C6A15B]" />
 
           <h1 className="font-serif text-4xl font-bold text-white sm:text-5xl md:text-6xl">
             Contactez-nous
@@ -121,19 +110,14 @@ ${message}
             d'informations ? Notre équipe est à votre disposition
             pour vous accompagner.
           </p>
-
         </div>
       </section>
 
-      {/* =====================================================
-          INTRODUCTION
-      ===================================================== */}
+      {/* INTRODUCTION */}
 
-      <section className="px-6 py-16">
-
+      <section className="px-6 py-16 md:py-20">
         <div className="mx-auto max-w-3xl text-center">
-
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B18A43] sm:text-sm">
             Restons en contact
           </p>
 
@@ -141,54 +125,51 @@ ${message}
             Nous sommes à votre écoute
           </h2>
 
-          <p className="mt-6 leading-8 text-gray-600">
+          <div className="mx-auto mt-5 h-[2px] w-14 bg-[#C6A15B]" />
+
+          <p className="mt-6 text-base leading-8 text-gray-600">
             L'équipe de Global Hôtel Étena reste disponible pour
             répondre à vos questions concernant votre séjour,
             nos chambres, notre restaurant et nos espaces
             de réception.
           </p>
-
         </div>
-
       </section>
 
-      {/* =====================================================
-          COORDONNEES ET FORMULAIRE
-      ===================================================== */}
+      {/* COORDONNÉES ET FORMULAIRE */}
 
-      <section className="bg-[#F7F8FA] px-6 py-20">
+      <section className="bg-[#F7F8FA] px-5 py-16 md:px-6 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
 
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-2">
-
-          {/* COLONNE GAUCHE : INFORMATIONS */}
+          {/* COORDONNÉES */}
 
           <div>
-
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B18A43] sm:text-sm">
               Nos coordonnées
             </p>
 
-            <h2 className="mt-4 font-serif text-3xl font-bold text-[#06265C]">
+            <h2 className="mt-4 font-serif text-3xl font-bold text-[#06265C] md:text-4xl">
               Parlons de votre projet
             </h2>
 
-            <p className="mt-5 leading-8 text-gray-600">
+            <div className="mt-5 h-[2px] w-14 bg-[#C6A15B]" />
+
+            <p className="mt-6 leading-8 text-gray-600">
               Pour toute demande, vous pouvez nous joindre
               directement par téléphone ou WhatsApp, ou
               nous rendre visite à notre établissement.
             </p>
 
-            <div className="mt-9 space-y-5">
+            <div className="mt-9 space-y-4">
 
-              {/* TELEPHONE */}
+              {/* TÉLÉPHONE */}
 
               <a
                 href={HOTEL_CONFIG.phoneHref}
-                className="group flex items-center gap-5 rounded-xl border border-gray-200 bg-white p-5 transition hover:border-[#C6A15B] hover:shadow-md"
+                className="group flex items-center gap-5 rounded-2xl border border-gray-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#C6A15B]/60 hover:shadow-lg"
               >
-
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#06265C]">
-                  <FaPhoneAlt className="text-2xl text-white" />
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#06265C] transition group-hover:bg-[#0B3B78]">
+                  <FaPhoneAlt className="text-xl text-white" />
                 </div>
 
                 <div>
@@ -200,11 +181,11 @@ ${message}
                     {HOTEL_CONFIG.phoneDisplay}
                   </p>
 
-                  <span className="mt-2 inline-block text-sm font-semibold text-[#06265C]">
-                    Appeler maintenant →
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#B18A43]">
+                    Appeler maintenant
+                    <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
                   </span>
                 </div>
-
               </a>
 
               {/* WHATSAPP */}
@@ -213,11 +194,10 @@ ${message}
                 href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-5 rounded-xl border border-gray-200 bg-white p-5 transition hover:border-[#25D366]/50 hover:shadow-md"
+                className="group flex items-center gap-5 rounded-2xl border border-gray-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#25D366]/50 hover:shadow-lg"
               >
-
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#25D366]">
-                  <FaWhatsapp className="text-3xl text-white" />
+                  <FaWhatsapp className="text-2xl text-white" />
                 </div>
 
                 <div>
@@ -225,15 +205,15 @@ ${message}
                     WhatsApp
                   </h3>
 
-                  <p className="mt-1 text-gray-600">
+                  <p className="mt-1 text-sm text-gray-600">
                     Échangez directement avec notre équipe.
                   </p>
 
-                  <span className="mt-2 inline-block text-sm font-semibold text-[#25D366]">
-                    Nous écrire →
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#25D366]">
+                    Nous écrire
+                    <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
                   </span>
                 </div>
-
               </a>
 
               {/* ADRESSE */}
@@ -242,11 +222,10 @@ ${message}
                 href={mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-5 rounded-xl border border-gray-200 bg-white p-5 transition hover:border-[#C6A15B] hover:shadow-md"
+                className="group flex items-center gap-5 rounded-2xl border border-gray-200/80 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#C6A15B]/60 hover:shadow-lg"
               >
-
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#06265C]">
-                  <FaMapMarkerAlt className="text-2xl text-white" />
+                  <FaMapMarkerAlt className="text-xl text-white" />
                 </div>
 
                 <div>
@@ -254,35 +233,32 @@ ${message}
                     Notre adresse
                   </h3>
 
-                  <p className="mt-1 text-gray-600">
+                  <p className="mt-1 text-sm leading-6 text-gray-600">
                     {HOTEL_CONFIG.locationLabel}
                   </p>
 
-                  <span className="mt-2 inline-block text-sm font-semibold text-[#06265C]">
-                    Voir notre emplacement →
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#B18A43]">
+                    Voir notre emplacement
+                    <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
                   </span>
                 </div>
-
               </a>
-
             </div>
 
-            {/* IMAGE HOTEL */}
+            {/* IMAGE */}
 
-            <div className="relative mt-8 h-[280px] overflow-hidden rounded-2xl">
-
+            <div className="group relative mt-8 h-[280px] overflow-hidden rounded-2xl">
               <Image
                 src="/images/hotel/hotel2.jpg"
                 alt="Vue de Global Hôtel Étena"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition duration-500 hover:scale-105"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-[#06265C]/70 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#061D48]/90 via-transparent to-transparent" />
 
-              <div className="absolute bottom-0 left-0 p-6">
-
+              <div className="absolute bottom-0 left-0 p-7">
                 <p className="font-serif text-2xl font-bold text-white">
                   Global Hôtel Étena
                 </p>
@@ -290,39 +266,33 @@ ${message}
                 <p className="mt-2 text-sm text-white/85">
                   Hospitalité, confort et accueil à N'Djamena.
                 </p>
-
               </div>
-
             </div>
-
           </div>
 
-          {/* COLONNE DROITE : FORMULAIRE */}
+          {/* FORMULAIRE */}
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm md:p-9">
-
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_12px_45px_rgba(6,38,92,0.07)] md:p-9">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B18A43] sm:text-sm">
               Écrivez-nous
             </p>
 
-            <h2 className="mt-4 font-serif text-3xl font-bold text-[#06265C]">
+            <h2 className="mt-4 font-serif text-3xl font-bold text-[#06265C] md:text-4xl">
               Envoyez votre message
             </h2>
 
-            <p className="mt-4 leading-7 text-gray-600">
+            <div className="mt-5 h-[2px] w-14 bg-[#C6A15B]" />
+
+            <p className="mt-5 leading-7 text-gray-600">
               Remplissez le formulaire ci-dessous. Votre message
               sera préparé et transmis sur WhatsApp.
             </p>
 
-            <form
-              onSubmit={handleSubmit}
-              className="mt-8 space-y-5"
-            >
+            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
 
               {/* NOM */}
 
               <div>
-
                 <label
                   htmlFor="fullName"
                   className="mb-2 block text-sm font-semibold text-[#242833]"
@@ -336,16 +306,15 @@ ${message}
                   value={fullName}
                   onChange={(event) => setFullName(event.target.value)}
                   placeholder="Votre nom complet"
+                  autoComplete="name"
                   required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none transition focus:border-[#06265C] focus:ring-2 focus:ring-[#06265C]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#C6A15B] focus:ring-2 focus:ring-[#C6A15B]/15"
                 />
-
               </div>
 
-              {/* TELEPHONE */}
+              {/* TÉLÉPHONE */}
 
               <div>
-
                 <label
                   htmlFor="phone"
                   className="mb-2 block text-sm font-semibold text-[#242833]"
@@ -359,16 +328,15 @@ ${message}
                   value={phone}
                   onChange={(event) => setPhone(event.target.value)}
                   placeholder="+235 XX XX XX XX"
+                  autoComplete="tel"
                   required
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none transition focus:border-[#06265C] focus:ring-2 focus:ring-[#06265C]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#C6A15B] focus:ring-2 focus:ring-[#C6A15B]/15"
                 />
-
               </div>
 
               {/* EMAIL */}
 
               <div>
-
                 <label
                   htmlFor="email"
                   className="mb-2 block text-sm font-semibold text-[#242833]"
@@ -382,15 +350,14 @@ ${message}
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="exemple@email.com"
-                  className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none transition focus:border-[#06265C] focus:ring-2 focus:ring-[#06265C]/10"
+                  autoComplete="email"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#C6A15B] focus:ring-2 focus:ring-[#C6A15B]/15"
                 />
-
               </div>
 
               {/* SUJET */}
 
               <div>
-
                 <label
                   htmlFor="subject"
                   className="mb-2 block text-sm font-semibold text-[#242833]"
@@ -402,23 +369,19 @@ ${message}
                   id="subject"
                   value={subject}
                   onChange={(event) => setSubject(event.target.value)}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-800 outline-none transition focus:border-[#06265C] focus:ring-2 focus:ring-[#06265C]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition focus:border-[#C6A15B] focus:ring-2 focus:ring-[#C6A15B]/15"
                 >
-
                   <option>Demande d'information</option>
                   <option>Réservation de chambre</option>
                   <option>Restaurant</option>
                   <option>Organisation d'événement</option>
                   <option>Autre demande</option>
-
                 </select>
-
               </div>
 
               {/* MESSAGE */}
 
               <div>
-
                 <label
                   htmlFor="message"
                   className="mb-2 block text-sm font-semibold text-[#242833]"
@@ -433,9 +396,8 @@ ${message}
                   placeholder="Écrivez votre message ici..."
                   rows={5}
                   required
-                  className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-gray-800 outline-none transition focus:border-[#06265C] focus:ring-2 focus:ring-[#06265C]/10"
+                  className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#C6A15B] focus:ring-2 focus:ring-[#C6A15B]/15"
                 />
-
               </div>
 
               {/* ERREUR */}
@@ -443,48 +405,40 @@ ${message}
               {error && (
                 <p
                   role="alert"
-                  className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
+                  className="rounded-xl border border-red-100 bg-red-50 p-4 text-sm text-red-700"
                 >
                   {error}
                 </p>
               )}
 
-              {/* BOUTON ENVOI */}
+              {/* ENVOI */}
 
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-3 rounded-lg bg-[#06265C] px-6 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
+                className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#06265C] px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:bg-[#0B3B78] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#C6A15B] focus:ring-offset-2"
               >
-                <FaWhatsapp className="text-xl" />
+                <FaPaperPlane className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 Envoyer sur WhatsApp
               </button>
 
               <p className="text-center text-xs leading-6 text-gray-500">
-                En cliquant sur ce bouton, WhatsApp s'ouvrira
-                avec votre message prérempli.
+                WhatsApp s'ouvrira avec votre message prérempli.
+                Vous pourrez le vérifier avant de l'envoyer.
               </p>
-
             </form>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================================
-          LOCALISATION ET RESEAUX SOCIAUX
-      ===================================================== */}
+      {/* LOCALISATION ET RÉSEAUX SOCIAUX */}
 
-      <section className="bg-[#F7F8FA] px-6 py-20">
-
+      <section className="bg-white px-5 py-16 md:px-6 md:py-20">
         <div className="mx-auto grid max-w-7xl items-stretch gap-8 lg:grid-cols-2">
 
-          {/* COLONNE GAUCHE : LOCALISATION */}
+          {/* LOCALISATION */}
 
-          <div className="flex flex-col rounded-2xl bg-white p-6 shadow-sm md:p-8">
-
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <div className="flex flex-col rounded-2xl border border-gray-100 bg-[#F7F8FA] p-6 md:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B18A43] sm:text-sm">
               Nous trouver
             </p>
 
@@ -492,15 +446,14 @@ ${message}
               Notre localisation
             </h2>
 
-            <p className="mt-4 leading-8 text-gray-600">
+            <div className="mt-5 h-[2px] w-14 bg-[#C6A15B]" />
+
+            <p className="mt-5 leading-8 text-gray-600">
               Retrouvez Global Hôtel Étena dans le quartier Étena,
               à droite après le péage, à N'Djamena.
             </p>
 
-            {/* CARTE GOOGLE MAPS */}
-
-            <div className="mt-6 min-h-[300px] flex-1 overflow-hidden rounded-xl border border-gray-200">
-
+            <div className="mt-6 min-h-[300px] flex-1 overflow-hidden rounded-xl border border-gray-200 bg-white">
               <iframe
                 title="Localisation de Global Hôtel Étena"
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(
@@ -514,28 +467,24 @@ ${message}
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
               />
-
             </div>
-
-            {/* BOUTON GOOGLE MAPS */}
 
             <a
               href={mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 flex items-center justify-center gap-3 rounded-lg bg-[#06265C] px-6 py-4 text-center font-semibold text-white transition hover:bg-[#0B3B78]"
+              className="mt-6 flex items-center justify-center gap-3 rounded-xl bg-[#06265C] px-6 py-4 text-center text-sm font-semibold text-white transition hover:bg-[#0B3B78]"
             >
-              <SiGooglemaps className="text-2xl" />
-              Voir notre emplacement sur Google Maps
+              <SiGooglemaps className="text-xl" />
+              Voir sur Google Maps
+              <FaArrowRight className="text-xs" />
             </a>
-
           </div>
 
-          {/* COLONNE DROITE : RESEAUX SOCIAUX */}
+          {/* RÉSEAUX SOCIAUX */}
 
-          <div className="flex flex-col rounded-2xl bg-white p-6 shadow-sm md:p-8">
-
-            <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <div className="flex flex-col rounded-2xl border border-gray-100 bg-[#F7F8FA] p-6 md:p-8">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B18A43] sm:text-sm">
               Suivez-nous
             </p>
 
@@ -543,7 +492,9 @@ ${message}
               Retrouvez-nous sur les réseaux sociaux
             </h2>
 
-            <p className="mt-4 leading-8 text-gray-600">
+            <div className="mt-5 h-[2px] w-14 bg-[#C6A15B]" />
+
+            <p className="mt-5 leading-8 text-gray-600">
               Suivez les actualités, les nouveautés et les activités
               de Global Hôtel Étena.
             </p>
@@ -557,15 +508,13 @@ ${message}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visiter Facebook Global Hôtel Étena"
-                className="group flex items-center gap-5 rounded-xl border border-gray-200 p-5 transition hover:border-[#1877F2]/40 hover:shadow-md"
+                className="group flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#1877F2]/40 hover:shadow-md"
               >
-
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#1877F2]">
                   <FaFacebookF className="text-3xl text-white" />
                 </div>
 
                 <div>
-
                   <h3 className="font-bold text-[#06265C]">
                     Facebook
                   </h3>
@@ -574,39 +523,41 @@ ${message}
                     Retrouvez notre page officielle.
                   </p>
 
-                  <span className="mt-2 inline-block text-sm font-semibold text-[#1877F2]">
-                    Visiter notre page →
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#1877F2]">
+                    Visiter notre page
+                    <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
                   </span>
-
                 </div>
-
               </a>
 
               {/* INSTAGRAM */}
 
-              <div className="flex items-center gap-5 rounded-xl border border-gray-200 p-5">
-
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visiter Instagram Global Hôtel Étena"
+                className="group flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#DD2A7B]/40 hover:shadow-md"
+              >
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#FEDA75] via-[#DD2A7B] to-[#8134AF]">
                   <FaInstagram className="text-3xl text-white" />
                 </div>
 
                 <div>
-
                   <h3 className="font-bold text-[#06265C]">
                     Instagram
                   </h3>
 
                   <p className="mt-2 text-sm text-gray-500">
-                    Retrouvez prochainement notre compte Instagram.
+                    Découvrez notre univers et nos actualités.
                   </p>
 
-                  <span className="mt-2 inline-block text-sm font-semibold text-gray-400">
-                    Compte à renseigner
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#C13584]">
+                    Visiter notre compte
+                    <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
                   </span>
-
                 </div>
-
-              </div>
+              </a>
 
               {/* WHATSAPP */}
 
@@ -615,15 +566,13 @@ ${message}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Contacter Global Hôtel Étena sur WhatsApp"
-                className="group flex items-center gap-5 rounded-xl border border-gray-200 p-5 transition hover:border-[#25D366]/50 hover:shadow-md"
+                className="group flex items-center gap-5 rounded-2xl border border-gray-200 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-[#25D366]/50 hover:shadow-md"
               >
-
                 <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[#25D366]">
                   <FaWhatsapp className="text-3xl text-white" />
                 </div>
 
                 <div>
-
                   <h3 className="font-bold text-[#06265C]">
                     WhatsApp
                   </h3>
@@ -632,37 +581,30 @@ ${message}
                     Échangez directement avec notre équipe.
                   </p>
 
-                  <span className="mt-2 inline-block text-sm font-semibold text-[#25D366]">
-                    Nous écrire →
+                  <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#25D366]">
+                    Nous écrire
+                    <FaArrowRight className="text-xs transition group-hover:translate-x-1" />
                   </span>
-
                 </div>
-
               </a>
-
             </div>
-
           </div>
-
         </div>
-
       </section>
 
-      {/* =====================================================
-          CTA FINAL
-      ===================================================== */}
+      {/* CTA FINAL */}
 
-      <section className="bg-white px-6 py-20">
-
+      <section className="border-t border-[#C6A15B]/20 bg-white px-6 py-20">
         <div className="mx-auto max-w-4xl text-center">
-
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B18A43] sm:text-sm">
             Global Hôtel Étena
           </p>
 
           <h2 className="mt-5 font-serif text-3xl font-bold text-[#06265C] md:text-4xl">
             Nous serons ravis de vous accueillir
           </h2>
+
+          <div className="mx-auto mt-5 h-[2px] w-14 bg-[#C6A15B]" />
 
           <p className="mx-auto mt-6 max-w-2xl leading-8 text-gray-600">
             Préparez votre prochain séjour à N'Djamena.
@@ -671,28 +613,25 @@ ${message}
           </p>
 
           <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-
             <Link
               href="/reservation"
-              className="rounded-lg bg-[#06265C] px-8 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
+              className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#06265C] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#0B3B78] hover:shadow-lg"
             >
               Réserver maintenant
+              <FaArrowRight className="text-xs" />
             </Link>
 
             <a
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 rounded-lg border border-[#06265C]/30 px-8 py-4 font-semibold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
+              className="inline-flex items-center justify-center gap-3 rounded-xl border border-[#C6A15B] px-8 py-4 text-sm font-semibold text-[#06265C] transition hover:bg-[#F7F8FA]"
             >
-              <FaWhatsapp className="text-xl" />
+              <FaWhatsapp className="text-xl text-[#25D366]" />
               Contacter sur WhatsApp
             </a>
-
           </div>
-
         </div>
-
       </section>
 
     </main>

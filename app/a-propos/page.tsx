@@ -60,56 +60,70 @@ export default function AboutPage() {
 
   return (
     <main className="bg-white text-[#242833]">
-      {/* HERO */}
-      <section className="relative flex min-h-[540px] items-center overflow-hidden bg-[#06265C]">
-        <Image
-          src="/images/hotel/hotel3.jpg"
-          alt="Global Hôtel Étena à N'Djamena"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
+                                                  
+{/* HERO */}
+<section className="relative isolate flex min-h-[580px] items-center overflow-hidden bg-[#06265C] lg:min-h-[680px]">
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#041936]/95 via-[#06265C]/75 to-[#06265C]/20" />
+  <Image
+    src="/images/hotel/hotel3.jpg"
+    alt="Vue de Global Hôtel Étena à N'Djamena"
+    fill
+    priority
+    sizes="100vw"
+    className="object-cover object-center"
+  />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 lg:px-10">
-          <div className="max-w-3xl">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.3em] text-[#D5B878]">
-              Bienvenue chez Global Hôtel Étena
-            </p>
+  {/* Superposition pour améliorer la lisibilité */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#041936]/95 via-[#06265C]/75 to-[#06265C]/25" />
+  <div className="absolute inset-0 bg-gradient-to-t from-[#041936]/45 via-transparent to-transparent" />
 
-            <h1 className="text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-7xl">
-              L'excellence de l'accueil,
-              <span className="block text-[#D5B878]">
-                le plaisir de séjourner.
-              </span>
-            </h1>
+  <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 lg:px-10 lg:py-36">
 
-            <p className="mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
-              Découvrez un établissement hôtelier 3 étoiles situé à
-              N'Djamena, au Tchad, où hébergement, restauration et
-              espaces de rencontre se réunissent.
-            </p>
+    <div className="max-w-3xl">
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                href="/reservation"
-                className="rounded-sm bg-[#C6A15B] px-7 py-4 text-sm font-bold text-[#06265C] transition hover:bg-white"
-              >
-                Réserver un séjour
-              </Link>
+      <div className="mb-7 flex items-center gap-3">
+        <span className="h-px w-10 bg-[#D5B878]" />
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#D5B878] sm:text-sm">
+          Bienvenue chez Global Hôtel Étena
+        </p>
+      </div>
 
-              <Link
-                href="/contact"
-                className="rounded-sm border border-white/70 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white hover:text-[#06265C]"
-              >
-                Nous contacter
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <h1 className="text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-7xl">
+        L'hospitalité au cœur
+        <span className="mt-2 block text-[#D5B878]">
+          de votre séjour.
+        </span>
+      </h1>
+
+      <p className="mt-8 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
+        À N'Djamena, Global Hôtel Étena vous accueille dans un
+        établissement réunissant hébergement, restauration et
+        espaces de rencontre, pour vos séjours personnels
+        et professionnels.
+      </p>
+
+      <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+
+        <Link
+          href="/reservation"
+          className="inline-flex min-h-14 items-center justify-center rounded-sm bg-[#C6A15B] px-8 py-4 text-sm font-bold text-[#06265C] transition duration-300 hover:bg-white"
+        >
+          Préparer mon séjour
+          <span className="ml-3" aria-hidden="true">→</span>
+        </Link>
+
+        <Link
+          href="/contact"
+          className="inline-flex min-h-14 items-center justify-center rounded-sm border border-white/60 px-8 py-4 text-sm font-semibold text-white transition duration-300 hover:border-white hover:bg-white hover:text-[#06265C]"
+        >
+          Découvrir notre établissement
+        </Link>
+
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* PRESENTATION */}
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:items-center lg:px-10">
@@ -281,50 +295,65 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-                                                              {/* LOCALISATION ET CTA FINAL */}
-      <section className="bg-white px-6 py-20">
-        <div className="mx-auto max-w-4xl text-center">
+            
+{/* LOCALISATION ET CTA FINAL */}
+<section className="bg-[#F7F8FA] px-6 py-24 lg:px-10">
+  <div className="mx-auto max-w-7xl">
+    <div className="grid items-center gap-12 lg:grid-cols-2">
 
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Global Hôtel Étena
-          </span>
+      <div>
+        <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#A78342]">
+          Notre emplacement
+        </p>
 
-          <h2 className="mt-5 text-3xl font-bold text-[#06265C] md:text-4xl">
-            Retrouvez-nous à N'Djamena
-          </h2>
+        <h2 className="mt-5 text-3xl font-bold leading-tight text-[#06265C] sm:text-4xl">
+          Une adresse à retrouver au cœur d'Étena
+        </h2>
 
-          <p className="mt-6 text-lg font-semibold text-[#06265C]">
-            Étena, à droite après le péage, N'Djamena, Tchad
-          </p>
+        <p className="mt-6 leading-8 text-gray-600">
+          Situé à Étena, à droite après le péage, à N'Djamena,
+          Global Hôtel Étena vous accueille dans un cadre dédié
+          au confort et à l'hospitalité.
+        </p>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-gray-600">
-            Situé dans le quartier Étena à N'Djamena, Global Hôtel Étena
-            vous accueille dans un cadre dédié au confort et à l'hospitalité.
-            Notre équipe reste à votre disposition pour vous renseigner
-            et vous accompagner dans la préparation de votre séjour.
-          </p>
+        <p className="mt-4 leading-8 text-gray-600">
+          Pour toute information concernant votre séjour,
+          notre équipe reste à votre disposition.
+        </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link
+            href="/contact"
+            className="rounded-sm bg-[#06265C] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#0B3B78]"
+          >
+            Nous contacter
+          </Link>
 
-            <Link
-              href="/reservation"
-              className="rounded-md bg-[#06265C] px-8 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
-            >
-              Réserver maintenant
-            </Link>
-
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-md border border-[#06265C]/30 px-8 py-4 font-semibold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
-            >
-              Contacter sur WhatsApp
-            </a>
-
-          </div>
+          <a
+            href={`https://wa.me/${whatsappNumber}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm border border-[#06265C]/30 px-7 py-4 text-sm font-bold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
+          >
+            WhatsApp
+          </a>
         </div>
-      </section>
+      </div>
+
+      <div className="relative min-h-[350px] overflow-hidden rounded-sm">
+        <Image
+          src="/images/hotel/hotel2.jpg"
+          alt="Vue de Global Hôtel Étena à N'Djamena"
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          className="object-cover"
+        />
+      </div>
+
+    </div>
+  </div>
+</section>
+
     </main>
   );
 }

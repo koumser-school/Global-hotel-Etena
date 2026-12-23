@@ -10,12 +10,14 @@ export const metadata: Metadata = {
     "Découvrez les services de Global Hôtel Étena à N'Djamena : Wi-Fi gratuit, parking sécurisé, transport sur demande, blanchisserie, service en chambre et climatisation.",
 };
 
+const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
+
 const services = [
   {
     number: "01",
     title: "Wi-Fi gratuit",
     description:
-      "Restez connecté pendant votre séjour grâce à une connexion Wi-Fi gratuite au sein de l'établissement.",
+      "Restez connecté pendant votre séjour grâce à une connexion Wi-Fi gratuite au sein de notre établissement.",
     image: "/images/service/wifi.jpg",
     alt: "Service Wi-Fi de Global Hôtel Étena",
   },
@@ -31,17 +33,17 @@ const services = [
     number: "03",
     title: "Service de transport",
     description:
-      "L'hôtel dispose d'un véhicule et peut organiser une prise en charge sur demande. Contactez notre équipe pour connaître les modalités.",
+      "Nous disposons d'un véhicule et pouvons organiser une prise en charge sur demande. Contactez notre équipe pour connaître les modalités.",
     image: "/images/service/voiture.jpg",
-    alt: "Accueil de Global Hôtel Étena",
+    alt: "Véhicule de transport de Global Hôtel Étena",
   },
   {
     number: "04",
     title: "Blanchisserie",
     description:
-      "Profitez d'un service de blanchisserie pour prendre soin de votre linge et voyager avec plus de confort.",
+      "Profitez d'un service de blanchisserie pour prendre soin de votre linge et voyager avec davantage de confort.",
     image: "/images/service/ordre.jpg",
-    alt: "Service de blanchisserie",
+    alt: "Service de blanchisserie de l'hôtel",
   },
   {
     number: "05",
@@ -57,7 +59,7 @@ const services = [
     description:
       "Toutes nos chambres disposent de la climatisation pour vous offrir un environnement confortable pendant votre séjour.",
     image: "/images/service/climatisaion.jpg",
-    alt: "Équipement de climatisation de Global Hôtel Étena",
+    alt: "Équipement de climatisation des chambres",
   },
 ];
 
@@ -71,7 +73,7 @@ const additionalServices = [
     linkLabel: "Découvrir nos chambres",
   },
   {
-    title: "Restaurant & Bar",
+    title: "Restaurant",
     description:
       "Un espace de restauration pour vos repas et vos moments de convivialité.",
     image: "/images/restaurant/restaurant.jpg",
@@ -81,21 +83,22 @@ const additionalServices = [
   {
     title: "Conférences & Événements",
     description:
-      "Des espaces dédiés à l'organisation de vos réunions et rencontres professionnelles.",
+      "Des espaces dédiés à l'organisation de vos réunions et événements professionnels.",
     image: "/images/conferences/salle-conference2.jpg",
     href: "/conferences",
-    linkLabel: "Découvrir nos salles",
+    linkLabel: "Découvrir nos espaces",
   },
 ];
 
-export default function ServicesPage() {
-  const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
+function getWhatsAppUrl(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
 
+export default function ServicesPage() {
   return (
     <main className="bg-white text-[#242833]">
-
       {/* HERO */}
-      <section className="relative flex min-h-[520px] items-center overflow-hidden">
+      <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#06265C]">
         <Image
           src="/images/hotel/hotel3.jpg"
           alt="Découverte de Global Hôtel Étena à N'Djamena"
@@ -105,94 +108,112 @@ export default function ServicesPage() {
           className="object-cover"
         />
 
-        <div className="absolute inset-0 bg-[#06265C]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#041A40]/95 via-[#06265C]/80 to-[#06265C]/35" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-28 text-white">
-          <span className="mb-5 inline-block text-sm font-semibold uppercase tracking-[0.3em] text-[#C6A15B]">
-            Global Hôtel Étena
-          </span>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
+          <div className="max-w-3xl">
+            <span className="mb-6 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#D8B978]">
+              <span className="h-px w-10 bg-[#D8B978]" />
+              L'expérience Global Hôtel Étena
+            </span>
 
-          <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">
-            Des services pensés pour votre confort
-          </h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Des services pensés
+              <span className="block text-[#D8B978]">
+                pour votre confort
+              </span>
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-white/90">
-            Découvrez les prestations de Global Hôtel Étena et profitez
-            d'une expérience d'accueil qui accompagne chaque moment
-            de votre séjour à N'Djamena.
-          </p>
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
+              Découvrez les prestations de Global Hôtel Étena et
+              profitez d'une expérience d'accueil qui accompagne
+              chaque moment de votre séjour à N'Djamena.
+            </p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-            <Link
-              href="/reservation"
-              className="inline-flex justify-center rounded-md bg-[#C6A15B] px-8 py-4 font-semibold text-[#06265C] transition hover:bg-white"
-            >
-              Réserver un séjour
-            </Link>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                href="/reservation"
+                className="inline-flex items-center justify-center bg-[#C6A15B] px-7 py-4 text-sm font-semibold text-[#06265C] transition duration-300 hover:bg-[#D8B978]"
+              >
+                Réserver un séjour
+              </Link>
 
-            <a
-              href={`https://wa.me/${whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex justify-center rounded-md border border-white/60 px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-[#06265C]"
-            >
-              Nous contacter
-            </a>
+              <a
+                href={getWhatsAppUrl(
+                  "Bonjour, je souhaite obtenir des informations sur les services de Global Hôtel Étena."
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center border border-white/60 px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:border-white hover:bg-white/10"
+              >
+                Nous contacter
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* INTRODUCTION */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:grid-cols-2 md:items-center">
-        <div>
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Nos prestations
-          </span>
+      <section className="px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
+              Notre engagement
+            </span>
 
-          <h2 className="mt-4 text-3xl font-bold text-[#06265C] md:text-4xl">
-            Tout pour rendre votre séjour agréable
-          </h2>
+            <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight text-[#06265C] sm:text-4xl">
+              Tout pour rendre votre séjour agréable
+            </h2>
 
-          <p className="mt-6 leading-8 text-gray-600">
-            À Global Hôtel Étena, nous accordons une attention particulière
-            au confort et à l'accueil de nos clients. Nos différentes
-            prestations sont pensées pour répondre aux besoins des voyageurs,
-            des familles et des professionnels.
-          </p>
+            <p className="mt-7 text-base leading-8 text-[#555D6B]">
+              À Global Hôtel Étena, nous accordons une attention
+              particulière au confort et à l'accueil de nos clients.
+              Nos différentes prestations sont pensées pour accompagner
+              les besoins des voyageurs, des familles et des professionnels.
+            </p>
 
-          <p className="mt-4 leading-8 text-gray-600">
-            De la connexion Wi-Fi au parking sécurisé, en passant par le
-            transport sur demande et le service en chambre, découvrez les
-            services disponibles au sein de notre établissement.
-          </p>
-        </div>
+            <p className="mt-5 text-base leading-8 text-[#555D6B]">
+              De la connexion Wi-Fi au parking sécurisé, en passant
+              par le transport sur demande et le service en chambre,
+              découvrez les services disponibles au sein de notre établissement.
+            </p>
 
-        <div className="relative min-h-[380px] overflow-hidden rounded-2xl shadow-xl">
-          <Image
-            src="/images/hotel/hotel1.jpg"
-            alt="Environnement de Global Hôtel Étena"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
+            <div className="mt-9 h-px w-24 bg-[#C6A15B]" />
+          </div>
+
+          <div className="relative">
+            <div className="absolute -bottom-4 -left-4 h-32 w-32 border-b-2 border-l-2 border-[#C6A15B]" />
+
+            <div className="relative aspect-[5/4] overflow-hidden">
+              <Image
+                src="/images/hotel/hotel1.jpg"
+                alt="Environnement de Global Hôtel Étena"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition duration-700 hover:scale-105"
+              />
+            </div>
+
+            <div className="absolute -right-3 -top-3 h-20 w-20 border-r-2 border-t-2 border-[#C6A15B]" />
+          </div>
         </div>
       </section>
 
       {/* SERVICES PRINCIPAUX */}
-      <section className="bg-[#F7F8FA] px-6 py-24">
+      <section className="bg-[#F7F8FA] px-6 py-20 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
               Votre confort au quotidien
             </span>
 
-            <h2 className="mt-4 text-3xl font-bold text-[#06265C] md:text-4xl">
+            <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#06265C] sm:text-4xl">
               Nos services et équipements
             </h2>
 
-            <p className="mt-5 leading-8 text-gray-600">
-              Des prestations variées pour vous accompagner tout au long
-              de votre expérience à Global Hôtel Étena.
+            <p className="mt-6 text-base leading-8 text-[#626A78]">
+              Des prestations variées pour vous accompagner tout
+              au long de votre expérience à Global Hôtel Étena.
             </p>
           </div>
 
@@ -200,32 +221,32 @@ export default function ServicesPage() {
             {services.map((service) => (
               <article
                 key={service.number}
-                className="group overflow-hidden rounded-2xl bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex h-full flex-col overflow-hidden bg-white shadow-[0_8px_35px_rgba(6,38,92,0.06)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_18px_45px_rgba(6,38,92,0.12)]"
               >
-                <div className="relative h-64 overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={service.image}
                     alt={service.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
+                    className="object-cover transition duration-700 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06265C]/50 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06265C]/55 via-transparent to-transparent" />
 
-                  <span className="absolute bottom-5 left-6 text-sm font-bold tracking-widest text-white">
+                  <span className="absolute bottom-5 left-6 flex h-11 w-11 items-center justify-center bg-[#06265C] text-sm font-semibold text-[#D8B978]">
                     {service.number}
                   </span>
                 </div>
 
-                <div className="p-7">
-                  <div className="mb-4 h-1 w-12 rounded-full bg-[#C6A15B]" />
+                <div className="flex flex-1 flex-col p-7 lg:p-8">
+                  <div className="mb-4 h-1 w-12 bg-[#C6A15B]" />
 
                   <h3 className="text-xl font-bold text-[#06265C]">
                     {service.title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-gray-600">
+                  <p className="mt-4 flex-1 text-sm leading-7 text-[#626A78]">
                     {service.description}
                   </p>
                 </div>
@@ -235,143 +256,152 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* PRESTATIONS COMPLEMENTAIRES */}
-      <section className="mx-auto max-w-7xl px-6 py-24">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Découvrez nos espaces
-          </span>
+      {/* ESPACES COMPLEMENTAIRES */}
+      <section className="px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto mb-16 max-w-3xl text-center">
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
+              Découvrez nos espaces
+            </span>
 
-          <h2 className="mt-4 text-3xl font-bold text-[#06265C] md:text-4xl">
-            Une expérience au-delà de l'hébergement
-          </h2>
+            <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#06265C] sm:text-4xl">
+              Une expérience au-delà de l'hébergement
+            </h2>
 
-          <p className="mt-5 leading-8 text-gray-600">
-            Retrouvez également nos espaces dédiés à la restauration,
-            à l'hébergement et aux rencontres professionnelles.
-          </p>
-        </div>
+            <p className="mt-6 text-base leading-8 text-[#626A78]">
+              Retrouvez également nos espaces dédiés à l'hébergement,
+              à la restauration et à l'organisation de vos événements.
+            </p>
+          </div>
 
-        <div className="grid gap-8 md:grid-cols-3">
-          {additionalServices.map((item) => (
-            <article
-              key={item.title}
-              className="group overflow-hidden rounded-2xl bg-white shadow-md transition hover:shadow-xl"
-            >
-              <div className="relative h-64 overflow-hidden">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
-                />
-              </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {additionalServices.map((item) => (
+              <article
+                key={item.title}
+                className="group flex h-full flex-col overflow-hidden bg-white shadow-[0_8px_35px_rgba(6,38,92,0.07)] transition duration-500 hover:-translate-y-2 hover:shadow-[0_18px_45px_rgba(6,38,92,0.13)]"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </div>
 
-              <div className="p-7">
-                <h3 className="text-xl font-bold text-[#06265C]">
-                  {item.title}
-                </h3>
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="text-xl font-bold text-[#06265C]">
+                    {item.title}
+                  </h3>
 
-                <p className="mt-3 leading-7 text-gray-600">
-                  {item.description}
-                </p>
+                  <p className="mt-4 flex-1 text-sm leading-7 text-[#626A78]">
+                    {item.description}
+                  </p>
 
-                <Link
-                  href={item.href}
-                  className="mt-6 inline-flex font-semibold text-[#0B3B78] transition hover:text-[#C6A15B]"
-                >
-                  {item.linkLabel} →
-                </Link>
-              </div>
-            </article>
-          ))}
+                  <Link
+                    href={item.href}
+                    className="mt-7 inline-flex items-center justify-between border-t border-[#E8EAF0] pt-5 text-sm font-semibold text-[#06265C] transition hover:text-[#B28B45]"
+                  >
+                    {item.linkLabel}
+                    <span
+                      aria-hidden="true"
+                      className="text-xl transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* TRANSPORT */}
-      <section className="relative overflow-hidden bg-white px-6 py-20 text-hotel-blue">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 md:items-center">
+      <section className="bg-white px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
+            <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
               Un accueil sur demande
             </span>
 
-            <h2 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">
+            <h2 className="mt-5 text-3xl font-bold leading-tight text-[#06265C] sm:text-4xl">
               Besoin d'un transport pour rejoindre l'hôtel ?
             </h2>
 
-            <p className="mt-6 leading-8 text-hotel-blue/80">
+            <p className="mt-7 text-base leading-8 text-[#626A78]">
               Global Hôtel Étena dispose d'un véhicule et peut organiser
               votre prise en charge sur demande, notamment lorsque vous
               vous trouvez à distance de l'établissement.
             </p>
 
-            <p className="mt-4 leading-8 text-hotel-blue/80">
+            <p className="mt-5 text-base leading-8 text-[#626A78]">
               Contactez notre équipe pour discuter des modalités
               de votre déplacement.
             </p>
 
             <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+              href={getWhatsAppUrl(
                 "Bonjour Global Hôtel Étena, je souhaite obtenir des informations sur votre service de transport."
-              )}`}
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex rounded-md bg-[#C6A15B] px-8 py-4 font-semibold text-[#06265C] transition hover:bg-white"
+              className="mt-9 inline-flex items-center justify-center bg-[#C6A15B] px-8 py-4 text-sm font-semibold text-[#06265C] transition duration-300 hover:bg-[#D8B978]"
             >
               Demander un transport
             </a>
           </div>
 
-          <div className="relative min-h-[350px] overflow-hidden rounded-2xl">
+          <div className="relative aspect-[5/4] overflow-hidden">
             <Image
               src="/images/service/voiture.jpg"
-              alt="Vehicule de transport de Global hotel etena"
+              alt="Véhicule de transport de Global Hôtel Étena"
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover transition duration-700 hover:scale-105"
             />
           </div>
         </div>
       </section>
 
       {/* CTA FINAL */}
-      <section className="bg-[#F7F8FA] px-6 py-20 text-center">
-        <div className="mx-auto max-w-3xl">
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Global Hôtel Étena
+      <section className="border-t border-[#E8EAF0] bg-white px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
+            Global Hôtel Étena · N'Djamena
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold text-[#06265C] md:text-4xl">
-            Préparez votre prochain séjour à N'Djamena
+          <h2 className="mt-5 text-3xl font-bold leading-tight text-[#06265C] sm:text-4xl">
+            Préparez votre prochain séjour
           </h2>
 
-          <p className="mt-5 leading-8 text-gray-600">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#626A78]">
             Notre équipe reste à votre disposition pour vous renseigner
             sur nos prestations et vous accompagner dans votre réservation.
           </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
               href="/reservation"
-              className="rounded-md bg-[#06265C] px-8 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
+              className="inline-flex items-center justify-center bg-[#06265C] px-8 py-4 text-sm font-semibold text-white transition duration-300 hover:bg-[#0B3B78]"
             >
               Réserver maintenant
             </Link>
 
             <a
-              href={`https://wa.me/${whatsappNumber}`}
+              href={getWhatsAppUrl(
+                "Bonjour, je souhaite obtenir des informations sur les services de Global Hôtel Étena."
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-[#06265C]/30 px-8 py-4 font-semibold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
+              className="inline-flex items-center justify-center border border-[#C6A15B] px-8 py-4 text-sm font-semibold text-[#06265C] transition duration-300 hover:bg-[#C6A15B]/10"
             >
               Contacter sur WhatsApp
             </a>
           </div>
         </div>
       </section>
-
     </main>
   );
 }

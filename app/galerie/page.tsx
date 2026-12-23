@@ -10,8 +10,11 @@ export const metadata: Metadata = {
     "Découvrez en images Global Hôtel Étena à N'Djamena : hôtel, chambres, restaurant et salles de conférences.",
 };
 
+const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
+
 const gallerySections = [
   {
+    number: "01",
     title: "Notre hôtel",
     description:
       "Découvrez les espaces et l'environnement de Global Hôtel Étena.",
@@ -35,6 +38,7 @@ const gallerySections = [
     ],
   },
   {
+    number: "02",
     title: "Nos chambres",
     description:
       "Un aperçu de nos espaces d'hébergement et de confort.",
@@ -66,6 +70,7 @@ const gallerySections = [
     ],
   },
   {
+    number: "03",
     title: "Restaurant",
     description:
       "Retrouvez en images l'univers de notre espace de restauration.",
@@ -89,6 +94,7 @@ const gallerySections = [
     ],
   },
   {
+    number: "04",
     title: "Conférences et événements",
     description:
       "Découvrez les espaces dédiés aux rencontres et aux événements professionnels.",
@@ -99,7 +105,7 @@ const gallerySections = [
       },
       {
         src: "/images/conferences/salle-conferences1.jpg",
-        alt: "Espace de conférence",
+        alt: "Salle de réunion privée",
       },
       {
         src: "/images/conferences/salle-conferences.jpg",
@@ -108,6 +114,7 @@ const gallerySections = [
     ],
   },
   {
+    number: "05",
     title: "Autres vues de l'établissement",
     description:
       "Quelques autres images pour découvrir l'univers de notre établissement.",
@@ -148,11 +155,15 @@ const gallerySections = [
   },
 ];
 
+function getWhatsAppUrl(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
 export default function GaleriePage() {
   return (
-    <>
+    <main className="bg-white text-[#242833]">
       {/* HERO */}
-      <section className="relative flex min-h-[480px] items-center overflow-hidden">
+      <section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#06265C]">
         <Image
           src="/images/hotel/hotel3.jpg"
           alt="Découverte de Global Hôtel Étena"
@@ -162,90 +173,109 @@ export default function GaleriePage() {
           className="object-cover"
         />
 
-        <div className="absolute inset-0 bg-[#06265C]/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#041A40]/90 via-[#06265C]/75 to-[#06265C]/40" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 text-center">
-          <span className="mb-5 inline-block text-sm font-semibold uppercase tracking-[0.3em] text-[#C6A15B]">
-            Global Hôtel Étena
-          </span>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="mb-6 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#D8B978]">
+              <span className="h-px w-10 bg-[#D8B978]" />
+              Global Hôtel Étena
+              <span className="h-px w-10 bg-[#D8B978]" />
+            </span>
 
-          <h1 className="font-serif text-4xl font-bold text-white md:text-6xl">
-            Notre galerie photos
-          </h1>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Notre galerie
+              <span className="block text-[#D8B978]">photographique</span>
+            </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/90 md:text-lg">
-            Explorez notre établissement à travers une sélection
-            de photographies de nos espaces, de nos chambres,
-            de notre restaurant et de nos salles de conférences.
-          </p>
+            <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-white/85 sm:text-lg">
+              Explorez notre établissement à travers une sélection
+              de photographies de nos espaces, de nos chambres,
+              de notre restaurant et de nos salles de conférences.
+            </p>
 
-          <div className="mt-9">
-            <Link
-              href="/reservation"
-              className="inline-flex rounded-full bg-[#C6A15B] px-8 py-4 font-semibold text-[#06265C] transition hover:bg-white"
-            >
-              Réserver un séjour
-            </Link>
+            <div className="mt-10">
+              <Link
+                href="/reservation"
+                className="inline-flex items-center justify-center bg-[#C6A15B] px-8 py-4 text-sm font-semibold text-[#06265C] transition duration-300 hover:bg-[#D8B978]"
+              >
+                Réserver un séjour
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* INTRODUCTION */}
-      <section className="bg-white px-6 py-20">
+      <section className="px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-[0.25em] text-[#C6A15B]">
+          <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
             En images
           </span>
 
-          <h2 className="mt-4 font-serif text-3xl font-bold text-[#06265C] md:text-4xl">
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#06265C] sm:text-4xl">
             Découvrez notre univers
           </h2>
 
-          <p className="mt-6 leading-8 text-[#242833]/75">
+          <p className="mt-6 text-base leading-8 text-[#626A78]">
             Chaque image vous invite à découvrir un aspect de
-            Global Hôtel Étena. Parcourez nos différentes
-            catégories et découvrez les espaces de notre établissement
-            à N'Djamena.
+            Global Hôtel Étena. Parcourez nos différentes catégories
+            et découvrez les espaces de notre établissement à N'Djamena.
           </p>
+
+          <div className="mx-auto mt-8 h-px w-20 bg-[#C6A15B]" />
         </div>
       </section>
 
       {/* GALERIE */}
-      <section className="bg-[#F7F8FA] px-6 py-16">
-        <div className="mx-auto max-w-7xl space-y-20">
-          {gallerySections.map((section, index) => (
-            <div key={section.title}>
-              <div className="mb-9">
-                <span className="text-sm font-bold tracking-widest text-[#C6A15B]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+      <section className="bg-[#F7F8FA] px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl space-y-24">
+          {gallerySections.map((section) => (
+            <div key={section.number}>
+              <div className="mb-10">
+                <div className="flex items-center gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#06265C] text-sm font-semibold text-[#D8B978]">
+                    {section.number}
+                  </span>
 
-                <h2 className="mt-2 font-serif text-3xl font-bold text-[#06265C] md:text-4xl">
+                  <div className="h-px flex-1 bg-[#DCE0E8]" />
+                </div>
+
+                <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#06265C] sm:text-3xl">
                   {section.title}
                 </h2>
 
-                <p className="mt-3 max-w-2xl leading-7 text-[#242833]/70">
+                <p className="mt-3 max-w-2xl text-sm leading-7 text-[#626A78] sm:text-base">
                   {section.description}
                 </p>
 
-                <div className="mt-5 h-1 w-16 rounded-full bg-[#C6A15B]" />
+                <div className="mt-5 h-1 w-14 bg-[#C6A15B]" />
               </div>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {section.images.map((photo) => (
                   <div
                     key={photo.src}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#C7CCD5] shadow-sm"
+                    className="group relative aspect-[4/3] overflow-hidden bg-[#E8EAF0] shadow-[0_8px_30px_rgba(6,38,92,0.07)]"
                   >
                     <Image
                       src={photo.src}
                       alt={photo.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition duration-700 group-hover:scale-110"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#06265C]/40 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#06265C]/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                      <span className="text-sm font-medium text-white">
+                        {photo.alt}
+                      </span>
+                      <span className="flex h-9 w-9 items-center justify-center border border-white/70 text-lg text-white">
+                        ↗
+                      </span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -254,43 +284,43 @@ export default function GaleriePage() {
         </div>
       </section>
 
-                                          
       {/* CTA FINAL */}
-      <section className="bg-[#F7F8FA] px-6 py-20 text-center">
-        <div className="mx-auto max-w-3xl">
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#C6A15B]">
-            Global Hôtel Étena
+      <section className="border-t border-[#E8EAF0] bg-white px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-4xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-[0.22em] text-[#B28B45]">
+            Global Hôtel Étena · N'Djamena
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold text-[#06265C] md:text-4xl">
+          <h2 className="mt-5 text-3xl font-bold leading-tight text-[#06265C] sm:text-4xl">
             Préparez votre prochain séjour à N'Djamena
           </h2>
 
-          <p className="mt-5 leading-8 text-gray-600">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#626A78]">
             Notre équipe reste à votre disposition pour vous renseigner
             sur nos prestations et vous accompagner dans votre réservation.
           </p>
 
-          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
               href="/reservation"
-              className="rounded-md bg-[#06265C] px-8 py-4 font-semibold text-white transition hover:bg-[#0B3B78]"
+              className="inline-flex items-center justify-center bg-[#06265C] px-8 py-4 text-sm font-semibold text-white transition duration-300 hover:bg-[#0B3B78]"
             >
               Réserver maintenant
             </Link>
 
             <a
-              href={`https://wa.me/${HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "")}`}
+              href={getWhatsAppUrl(
+                "Bonjour, je souhaite obtenir des informations sur Global Hôtel Étena."
+              )}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-[#06265C]/30 px-8 py-4 font-semibold text-[#06265C] transition hover:bg-[#06265C] hover:text-white"
+              className="inline-flex items-center justify-center border border-[#C6A15B] px-8 py-4 text-sm font-semibold text-[#06265C] transition duration-300 hover:bg-[#C6A15B]/10"
             >
               Contacter sur WhatsApp
             </a>
           </div>
         </div>
       </section>
-
-    </>
+    </main>
   );
 }
