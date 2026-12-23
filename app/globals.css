@@ -12,9 +12,9 @@
   --color-hotel-charcoal: #242833;
 
   /* Typographies */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-montserrat);
+  --font-mono: ui-monospace, monospace;
 }
 
 :root {
@@ -34,14 +34,37 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Style général */
+/* Typographie générale : Montserrat */
 body {
   min-height: 100vh;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Titres : Montserrat */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
+}
+
+/* Boutons : Poppins */
+button,
+input[type="submit"],
+input[type="button"] {
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+}
+
+/* Classe réutilisable pour Poppins */
+.font-poppins {
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
 }
 
 /* Sélection du texte */
@@ -80,4 +103,33 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Animation du diaporama */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-zoom 7s ease-out forwards;
+}
+
+@keyframes hero-progress {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.animate-hero-progress {
+  animation: hero-progress 6s linear forwards;
 }

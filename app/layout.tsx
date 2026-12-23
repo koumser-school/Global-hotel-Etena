@@ -1,6 +1,6 @@
 
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Montserrat, Poppins } from "next/font/google";
 
 import { Header } from "@/app/components/layout/Header";
 import { Footer } from "@/app/components/layout/Footer";
@@ -8,24 +8,19 @@ import { HOTEL_CONFIG } from "@/app/config/hotel";
 
 import "./globals.css";
 
-// Police principale : textes et paragraphes
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Police des titres, menus et éléments importants
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-// Police secondaire : code et éléments techniques
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Police des paragraphes et textes courants
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  display: "swap",
-});
-
-// Police élégante : titres et éléments de prestige
-const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -65,13 +60,12 @@ export default function RootLayout({
     <html
       lang="fr"
       className={`
-        ${geistSans.variable}
-        ${geistMono.variable}
-        ${playfairDisplay.variable}
+        ${montserrat.variable}
+        ${poppins.variable}
         h-full antialiased
       `}
     >
-      <body className="min-h-full flex flex-col bg-hotel-cream text-hotel-charcoal">
+      <body className="min-h-full flex flex-col bg-hotel-cream text-hotel-charcoal font-poppins">
         <Header />
 
         <main className="flex-1">

@@ -24,7 +24,8 @@ import { HOTEL_CONFIG } from "@/app/config/hotel";
 const facebookUrl =
   "https://www.facebook.com/profile.php?id=61586310646591";
 
-const mapUrl = "https://maps.app.goo.gl/zTa3p3Di8fExKZFG6";
+const mapUrl =
+  "https://www.google.com/maps/search/?api=1&query=Global+Hotel+Etena+N%27Djamena+Tchad";
 
 const mapAddress =
   "Global Hôtel Étena, Étena, N'Djamena, Tchad";

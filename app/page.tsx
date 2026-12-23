@@ -5,6 +5,7 @@ import { RoomsPreview } from "@/app/components/home/RoomsPreview";
 import { GalleryPreview } from "@/app/components/home/GalleryPreview";
 import { WhyChooseUs } from "@/app/components/home/WhyChooseUs";
 import { BookingCTA } from "@/app/components/home/BookingCTA";
+import { Testimonials } from "@/app/components/home/Testimonials";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <GalleryPreview />
       <WhyChooseUs />
       <BookingCTA />
+      <Testimonials />
     </>
   );
 }
