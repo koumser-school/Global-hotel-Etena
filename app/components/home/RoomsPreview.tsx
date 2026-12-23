@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const rooms = [
   {
-    image: "/images/chambre/chambre1.jpg",
+    image: "/images/chambre/chambre1.webp",
     title: "Chambre VIP",
     category: "Confort et élégance",
     price: "30 000",
@@ -18,7 +18,7 @@ const rooms = [
     ],
   },
   {
-    image: "/images/chambre/chambre2.jpg",
+    image: "/images/chambre/chambre2.webp",
     title: "Suite",
     category: "Espace et raffinement",
     price: "40 000",

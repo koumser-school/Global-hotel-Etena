@@ -18,7 +18,7 @@ const services = [
     title: "Wi-Fi gratuit",
     description:
       "Restez connecté pendant votre séjour grâce à une connexion Wi-Fi gratuite au sein de notre établissement.",
-    image: "/images/service/wifi.jpg",
+    image: "/images/service/wifi.webp",
     alt: "Service Wi-Fi de Global Hôtel Étena",
   },
   {
@@ -26,7 +26,7 @@ const services = [
     title: "Parking sécurisé",
     description:
       "Bénéficiez d'un espace de stationnement sécurisé pour votre véhicule pendant votre passage à l'hôtel.",
-    image: "/images/service/hotel.jpg",
+    image: "/images/service/hotel.webp",
     alt: "Espace de stationnement de Global Hôtel Étena",
   },
   {
@@ -34,7 +34,7 @@ const services = [
     title: "Service de transport",
     description:
       "Nous disposons d'un véhicule et pouvons organiser une prise en charge sur demande. Contactez notre équipe pour connaître les modalités.",
-    image: "/images/service/voiture.jpg",
+    image: "/images/service/voiture.webp",
     alt: "Véhicule de transport de Global Hôtel Étena",
   },
   {
@@ -42,7 +42,7 @@ const services = [
     title: "Blanchisserie",
     description:
       "Profitez d'un service de blanchisserie pour prendre soin de votre linge et voyager avec davantage de confort.",
-    image: "/images/service/ordre.jpg",
+    image: "/images/service/ordre.webp",
     alt: "Service de blanchisserie de l'hôtel",
   },
   {
@@ -50,7 +50,7 @@ const services = [
     title: "Service en chambre",
     description:
       "Profitez du confort de votre chambre et bénéficiez du service proposé par notre établissement.",
-    image: "/images/service/service.jpg",
+    image: "/images/service/service.webp",
     alt: "Service en chambre de Global Hôtel Étena",
   },
   {
@@ -58,7 +58,7 @@ const services = [
     title: "Climatisation",
     description:
       "Toutes nos chambres disposent de la climatisation pour vous offrir un environnement confortable pendant votre séjour.",
-    image: "/images/service/climatisaion.jpg",
+    image: "/images/service/climatisaion.webp",
     alt: "Équipement de climatisation des chambres",
   },
 ];
@@ -68,7 +68,7 @@ const additionalServices = [
     title: "Hébergement",
     description:
       "Des chambres et suites pour accueillir les voyageurs dans un cadre confortable.",
-    image: "/images/chambre/chambre3.jpg",
+    image: "/images/chambre/chambre3.webp",
     href: "/chambres",
     linkLabel: "Découvrir nos chambres",
   },
@@ -76,7 +76,7 @@ const additionalServices = [
     title: "Restaurant",
     description:
       "Un espace de restauration pour vos repas et vos moments de convivialité.",
-    image: "/images/restaurant/restaurant.jpg",
+    image: "/images/restaurant/restaurant.webp",
     href: "/restaurant",
     linkLabel: "Découvrir le restaurant",
   },
@@ -84,7 +84,7 @@ const additionalServices = [
     title: "Conférences & Événements",
     description:
       "Des espaces dédiés à l'organisation de vos réunions et événements professionnels.",
-    image: "/images/conferences/salle-conference2.jpg",
+    image: "/images/conferences/salle-conference2.webp",
     href: "/conferences",
     linkLabel: "Découvrir nos espaces",
   },
@@ -100,7 +100,7 @@ export default function ServicesPage() {
       {/* HERO */}
       <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#06265C]">
         <Image
-          src="/images/hotel/hotel3.jpg"
+          src="/images/hotel/hotel3.webp"
           alt="Découverte de Global Hôtel Étena à N'Djamena"
           fill
           priority
@@ -186,7 +186,7 @@ export default function ServicesPage() {
 
             <div className="relative aspect-[5/4] overflow-hidden">
               <Image
-                src="/images/hotel/hotel1.jpg"
+                src="/images/hotel/hotel1.webp"
                 alt="Environnement de Global Hôtel Étena"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -355,7 +355,7 @@ export default function ServicesPage() {
 
           <div className="relative aspect-[5/4] overflow-hidden">
             <Image
-              src="/images/service/voiture.jpg"
+              src="/images/service/voiture.webp"
               alt="Véhicule de transport de Global Hôtel Étena"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

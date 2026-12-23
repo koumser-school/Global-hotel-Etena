@@ -141,7 +141,7 @@ Merci de me communiquer vos disponibilités et de confirmer les modalités de r�
       {/* HERO */}
       <section className="relative flex min-h-[440px] items-center overflow-hidden bg-[#06265C]">
         <Image
-          src="/images/chambre/chambre1.jpg"
+          src="/images/chambre/chambre1.webp"
           alt="Chambre de Global Hôtel Étena à N'Djamena"
           fill
           priority
@@ -443,7 +443,7 @@ Merci de me communiquer vos disponibilités et de confirmer les modalités de r�
             <div className="overflow-hidden border border-[#E8EAF0] bg-white shadow-[0_8px_30px_rgba(6,38,92,0.06)]">
               <div className="relative aspect-[5/4]">
                 <Image
-                  src="/images/chambre/chambre1.jpg"
+                  src="/images/chambre/chambre1.webp"
                   alt="Chambre VIP de Global Hôtel Étena"
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
@@ -505,7 +505,7 @@ Merci de me communiquer vos disponibilités et de confirmer les modalités de r�
             {/* IMAGE */}
             <div className="relative aspect-[5/3] overflow-hidden">
               <Image
-                src="/images/hotel/hotel3.jpg"
+                src="/images/hotel/hotel3.webp"
                 alt="Global Hôtel Étena à N'Djamena"
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"

@@ -8,35 +8,35 @@ import { useEffect, useState } from "react";
 
 const slides = [
   {
-    image: "/images/hotel/hotel.jpg",
+    image: "/images/hotel/hotel.webp",
     alt: "Façade de Global Hôtel Étena",
   },
   {
-    image: "/images/hotel/hotel1.jpg",
+    image: "/images/hotel/hotel1.webp",
     alt: "Autre vue de Global Hôtel Étena",
   },
   {
-    image: "/images/chambre/chambre1.jpg",
+    image: "/images/chambre/chambre1.webp",
     alt: "Chambre de Global Hôtel Étena",
   },
   {
-    image: "/images/chambre/chambre2.jpg",
+    image: "/images/chambre/chambre2.webp",
     alt: "Autre chambre de Global Hôtel Étena",
   },
   {
-    image: "/images/restaurant/restaurant1.jpg",
+    image: "/images/restaurant/restaurant1.webp",
     alt: "Restaurant de Global Hôtel Étena",
   },
   {
-    image: "/images/restaurant/restaurant2.jpg",
+    image: "/images/restaurant/restaurant2.webp",
     alt: "Autre vue du restaurant de Global Hôtel Étena",
   },
   {
-    image: "/images/conferences/salle-conferences1.jpg",
+    image: "/images/conferences/salle-conferences1.webp",
     alt: "Salle de conférence de Global Hôtel Étena",
   },
   {
-    image: "/images/conferences/salle-conference2.jpg",
+    image: "/images/conferences/salle-conference2.webp",
     alt: "Autre salle de conférence de Global Hôtel Étena",
   },
 ];

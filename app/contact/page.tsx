@@ -84,7 +84,7 @@ ${message.trim()}
 
       <section className="relative flex min-h-[420px] items-center justify-center overflow-hidden md:min-h-[480px]">
         <Image
-          src="/images/hotel/hotel3.jpg"
+          src="/images/hotel/hotel3.webp"
           alt="Global Hôtel Étena à N'Djamena"
           fill
           priority
@@ -249,7 +249,7 @@ ${message.trim()}
 
             <div className="group relative mt-8 h-[280px] overflow-hidden rounded-2xl">
               <Image
-                src="/images/hotel/hotel2.jpg"
+                src="/images/hotel/hotel2.webp"
                 alt="Vue de Global Hôtel Étena"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

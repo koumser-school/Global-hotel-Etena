@@ -27,15 +27,15 @@ const roomCategories = [
     ],
     images: [
       {
-        src: "/images/chambre/chambre1.jpg",
+        src: "/images/chambre/chambre1.webp",
         alt: "Chambre VIP de Global Hôtel Étena",
       },
       {
-        src: "/images/chambre/chambre2.jpg",
+        src: "/images/chambre/chambre2.webp",
         alt: "Vue intérieure de la chambre VIP",
       },
       {
-        src: "/images/chambre/chambre3.jpg",
+        src: "/images/chambre/chambre3.webp",
         alt: "Aménagement de la chambre VIP",
       },
     ],
@@ -56,16 +56,12 @@ const roomCategories = [
     ],
     images: [
       {
-        src: "/images/chambre/chambre5.jpg",
+        src: "/images/chambre/chambre5.webp",
         alt: "Suite de Global Hôtel Étena",
       },
       {
-        src: "/images/chambre/chambre6.jpg",
+        src: "/images/chambre/chambre6.webp",
         alt: "Vue intérieure de la suite",
-      },
-      {
-        src: "/images/chambre/chambre7.jpg",
-        alt: "Aménagement de la suite",
       },
     ],
   },
@@ -80,7 +76,7 @@ export default function ChambresPage() {
       {/* HERO */}
       <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#06265C]">
         <Image
-          src="/images/chambre/chambre1.jpg"
+          src="/images/chambre/chambre1.webp"
           alt="Chambre VIP de Global Hôtel Étena à N'Djamena"
           fill
           priority
@@ -291,7 +287,7 @@ export default function ChambresPage() {
 
           <div className="relative min-h-[380px] overflow-hidden rounded-sm">
             <Image
-              src="/images/chambre/chambre7.jpg"
+              src="/images/chambre/chambre6.webp"
               alt="Espace intérieur d'une suite de Global Hôtel Étena"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"

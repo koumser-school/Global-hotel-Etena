@@ -14,13 +14,13 @@ const whatsappNumber = HOTEL_CONFIG.phoneDisplay.replace(/\D/g, "");
 
 const galleryImages = [
   {
-    src: "/images/restaurant/restaurant2.jpg",
+    src: "/images/restaurant/restaurant2.webp",
     alt: "Repas présenté au restaurant de Global Hôtel Étena",
     title: "Nos repas",
     description: "Un aperçu de notre offre de restauration.",
   },
   {
-    src: "/images/restaurant/restaurant3.jpg",
+    src: "/images/restaurant/restaurant3.webp",
     alt: "Espace de restauration de Global Hôtel Étena",
     title: "Notre restauration",
     description: "Un cadre pour vos moments de convivialité.",
@@ -37,7 +37,7 @@ export default function RestaurantPage() {
       {/* HERO */}
       <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#06265C]">
         <Image
-          src="/images/restaurant/restaurant.jpg"
+          src="/images/restaurant/restaurant.webp"
           alt="Restaurant de Global Hôtel Étena"
           fill
           priority
@@ -126,7 +126,7 @@ export default function RestaurantPage() {
 
             <div className="relative aspect-[5/4] overflow-hidden">
               <Image
-                src="/images/restaurant/restaurant1.jpg"
+                src="/images/restaurant/restaurant1.webp"
                 alt="Espace intérieur du restaurant de Global Hôtel Étena"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -237,7 +237,7 @@ export default function RestaurantPage() {
 
           <div className="relative aspect-[16/10] overflow-hidden">
             <Image
-              src="/images/restaurant/restaurant.jpg"
+              src="/images/restaurant/restaurant.webp"
               alt="Vue du restaurant de Global Hôtel Étena"
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"

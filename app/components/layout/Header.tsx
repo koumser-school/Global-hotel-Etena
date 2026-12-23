@@ -106,7 +106,7 @@ export function Header() {
             className="shrink-0 transition-opacity hover:opacity-90"
           >
             <Image
-              src="/images/branding/logo-global-hotel.jpg"
+              src="/images/branding/logo-global-hotel.webp"
               alt="Logo officiel Global Hôtel Étena"
               width={110}
               height={90}

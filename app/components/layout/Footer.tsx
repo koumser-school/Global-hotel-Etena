@@ -36,7 +36,7 @@ export function Footer() {
         <div className="space-y-3">
           <Link href="/" className="inline-block">
             <Image
-              src="/images/branding/logo-global-hotel.jpg"
+              src="/images/branding/logo-global-hotel.webp"
               alt="Logo Global Hôtel Étena"
               width={150}
               height={100}

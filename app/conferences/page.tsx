@@ -19,7 +19,7 @@ const spaces = [
     category: "Espace événementiel",
     description:
       "Un espace destiné à accueillir vos événements, conférences et rencontres professionnelles dans un cadre agréable.",
-    image: "/images/conferences/salle-conferences.jpg",
+    image: "/images/conferences/salle-conferences.webp",
     alt: "Première salle de conférence de Global Hôtel Étena",
     message:
       "Bonjour, je souhaite obtenir des informations sur la location de la salle de conférence 1 pour un événement.",
@@ -30,7 +30,7 @@ const spaces = [
     category: "Espace événementiel",
     description:
       "Un cadre adapté à l'organisation de vos événements, séminaires, conférences et rencontres.",
-    image: "/images/conferences/salle-conference2.jpg",
+    image: "/images/conferences/salle-conference2.webp",
     alt: "Deuxième salle de conférence de Global Hôtel Étena",
     message:
       "Bonjour, je souhaite obtenir des informations sur la location de la salle de conférence 2 pour un événement.",
@@ -41,7 +41,7 @@ const spaces = [
     category: "Espace privé · Sur réservation",
     description:
       "Un espace réservé aux réunions privées et aux échanges professionnels nécessitant un cadre plus confidentiel.",
-    image: "/images/conferences/salle-conferences1.jpg",
+    image: "/images/conferences/salle-conferences1.webp",
     alt: "Salle de réunion privée de Global Hôtel Étena",
     message:
       "Bonjour, je souhaite réserver la salle de réunion privée de Global Hôtel Étena.",
@@ -58,7 +58,7 @@ export default function ConferencesPage() {
       {/* HERO */}
       <section className="relative flex min-h-[520px] items-center overflow-hidden bg-[#06265C]">
         <Image
-          src="/images/conferences/salle-conferences.jpg"
+          src="/images/conferences/salle-conferences.webp"
           alt="Espace événementiel de Global Hôtel Étena"
           fill
           priority
@@ -144,7 +144,7 @@ export default function ConferencesPage() {
 
             <div className="relative aspect-[5/4] overflow-hidden">
               <Image
-                src="/images/conferences/salle-conferences1.jpg"
+                src="/images/conferences/salle-conferences1.webp"
                 alt="Espace de réunion privée de Global Hôtel Étena"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

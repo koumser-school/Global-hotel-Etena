@@ -7,28 +7,28 @@ const services = [
     title: "Notre hôtel",
     description:
       "Découvrez un cadre accueillant et un environnement agréable pour votre séjour à N'Djamena.",
-    image: "/images/hotel/hotel3.jpg",
+    image: "/images/hotel/hotel3.webp",
     link: "/a-propos",
   },
   {
     title: "Salles de conférences",
     description:
       "Des espaces adaptés à vos réunions, séminaires et événements professionnels.",
-    image: "/images/conferences/salle-conference2.jpg",
+    image: "/images/conferences/salle-conference2.webp",
     link: "/conferences",
   },
   {
     title: "Restaurant",
     description:
       "Profitez d'un espace de restauration convivial pour vos moments de détente.",
-    image: "/images/restaurant/restaurant2.jpg",
+    image: "/images/restaurant/restaurant2.webp",
     link: "/restaurant",
   },
   {
     title: "Hébergement",
     description:
       "Découvrez nos chambres et profitez d'un cadre confortable pendant votre séjour.",
-    image: "/images/chambre/chambre1.jpg",
+    image: "/images/chambre/chambre1.webp",
     link: "/chambres",
   },
 ];

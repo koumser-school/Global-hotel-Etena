@@ -35,21 +35,21 @@ const services = [
   {
     title: "Hébergement",
     description: "Des espaces dédiés au repos et au confort de nos clients.",
-    image: "/images/chambre/chambre1.jpg",
+    image: "/images/chambre/chambre1.webp",
     alt: "Chambre de Global Hôtel Étena",
     link: "/chambres",
   },
   {
     title: "Restauration",
     description: "Un espace de restauration pour vos moments de détente.",
-    image: "/images/restaurant/restaurant2.jpg",
+    image: "/images/restaurant/restaurant2.webp",
     alt: "Restaurant de Global Hôtel Étena",
     link: "/restaurant",
   },
   {
     title: "Conférences et événements",
     description: "Des espaces destinés aux réunions et événements.",
-    image: "/images/conferences/salle-conference2.jpg",
+    image: "/images/conferences/salle-conference2.webp",
     alt: "Salle de conférence de Global Hôtel Étena",
     link: "/conferences",
   },
@@ -65,7 +65,7 @@ export default function AboutPage() {
 <section className="relative isolate flex min-h-[580px] items-center overflow-hidden bg-[#06265C] lg:min-h-[680px]">
 
   <Image
-    src="/images/hotel/hotel3.jpg"
+    src="/images/hotel/hotel3.webp"
     alt="Vue de Global Hôtel Étena à N'Djamena"
     fill
     priority
@@ -129,7 +129,7 @@ export default function AboutPage() {
       <section className="mx-auto grid max-w-7xl gap-14 px-6 py-24 lg:grid-cols-2 lg:items-center lg:px-10">
         <div className="relative min-h-[420px] overflow-hidden rounded-sm">
           <Image
-            src="/images/hotel/hotel.jpg"
+            src="/images/hotel/hotel.webp"
             alt="Établissement Global Hôtel Étena"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
@@ -342,7 +342,7 @@ export default function AboutPage() {
 
       <div className="relative min-h-[350px] overflow-hidden rounded-sm">
         <Image
-          src="/images/hotel/hotel2.jpg"
+          src="/images/hotel/hotel2.webp"
           alt="Vue de Global Hôtel Étena à N'Djamena"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"

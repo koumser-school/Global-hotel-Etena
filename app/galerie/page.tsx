@@ -20,19 +20,19 @@ const gallerySections = [
       "Découvrez les espaces et l'environnement de Global Hôtel Étena.",
     images: [
       {
-        src: "/images/hotel/hotel.jpg",
+        src: "/images/hotel/hotel.webp",
         alt: "Vue de Global Hôtel Étena",
       },
       {
-        src: "/images/hotel/hotel1.jpg",
+        src: "/images/hotel/hotel1.webp",
         alt: "Entrée de Global Hôtel Étena",
       },
       {
-        src: "/images/hotel/hotel2.jpg",
+        src: "/images/hotel/hotel2.webp",
         alt: "Espace de Global Hôtel Étena",
       },
       {
-        src: "/images/hotel/hotel3.jpg",
+        src: "/images/hotel/hotel3.webp",
         alt: "Intérieur de Global Hôtel Étena",
       },
     ],
@@ -44,28 +44,24 @@ const gallerySections = [
       "Un aperçu de nos espaces d'hébergement et de confort.",
     images: [
       {
-        src: "/images/chambre/chambre1.jpg",
+        src: "/images/chambre/chambre1.webp",
         alt: "Chambre de l'hôtel",
       },
       {
-        src: "/images/chambre/chambre2.jpg",
+        src: "/images/chambre/chambre2.webp",
         alt: "Espace chambre",
       },
       {
-        src: "/images/chambre/chambre3.jpg",
+        src: "/images/chambre/chambre3.webp",
         alt: "Chambre de Global Hôtel Étena",
       },
       {
-        src: "/images/chambre/chambre5.jpg",
+        src: "/images/chambre/chambre5.webp",
         alt: "Aménagement d'une chambre",
       },
       {
-        src: "/images/chambre/chambre6.jpg",
+        src: "/images/chambre/chambre6.webp",
         alt: "Intérieur d'une chambre",
-      },
-      {
-        src: "/images/chambre/chambre7.jpg",
-        alt: "Espace d'hébergement",
       },
     ],
   },
@@ -76,19 +72,19 @@ const gallerySections = [
       "Retrouvez en images l'univers de notre espace de restauration.",
     images: [
       {
-        src: "/images/restaurant/restaurant.jpg",
+        src: "/images/restaurant/restaurant.webp",
         alt: "Restaurant de Global Hôtel Étena",
       },
       {
-        src: "/images/restaurant/restaurant1.jpg",
+        src: "/images/restaurant/restaurant1.webp",
         alt: "Espace de restauration",
       },
       {
-        src: "/images/restaurant/restaurant2.jpg",
+        src: "/images/restaurant/restaurant2.webp",
         alt: "Restaurant de l'hôtel",
       },
       {
-        src: "/images/restaurant/restaurant3.jpg",
+        src: "/images/restaurant/restaurant3.webp",
         alt: "Cadre du restaurant",
       },
     ],
@@ -100,15 +96,15 @@ const gallerySections = [
       "Découvrez les espaces dédiés aux rencontres et aux événements professionnels.",
     images: [
       {
-        src: "/images/conferences/salle-conference2.jpg",
+        src: "/images/conferences/salle-conference2.webp",
         alt: "Salle de conférence",
       },
       {
-        src: "/images/conferences/salle-conferences1.jpg",
+        src: "/images/conferences/salle-conferences1.webp",
         alt: "Salle de réunion privée",
       },
       {
-        src: "/images/conferences/salle-conferences.jpg",
+        src: "/images/conferences/salle-conferences.webp",
         alt: "Salle dédiée aux événements",
       },
     ],
@@ -120,35 +116,35 @@ const gallerySections = [
       "Quelques autres images pour découvrir l'univers de notre établissement.",
     images: [
       {
-        src: "/images/gallerie/galerie.jpg",
+        src: "/images/gallerie/galerie.webp",
         alt: "Vue de l'établissement",
       },
       {
-        src: "/images/gallerie/galeri2.jpg",
+        src: "/images/gallerie/galeri2.webp",
         alt: "Vue complémentaire de l'hôtel",
       },
       {
-        src: "/images/gallerie/galerie1.jpg",
+        src: "/images/gallerie/galerie1.webp",
         alt: "Photographie de l'hôtel",
       },
       {
-        src: "/images/gallerie/galerie3.jpg",
+        src: "/images/gallerie/galerie3.webp",
         alt: "Vue de Global Hôtel Étena",
       },
       {
-        src: "/images/gallerie/galerie4.jpg",
+        src: "/images/gallerie/galerie4.webp",
         alt: "Photographie de l'établissement",
       },
       {
-        src: "/images/gallerie/galerie5.jpg",
+        src: "/images/gallerie/galerie5.webp",
         alt: "Espace de l'hôtel",
       },
       {
-        src: "/images/gallerie/galerie6.jpg",
+        src: "/images/gallerie/galerie6.webp",
         alt: "Vue de l'établissement",
       },
       {
-        src: "/images/gallerie/galerie7.jpg",
+        src: "/images/gallerie/galerie7.webp",
         alt: "Photographie complémentaire de l'hôtel",
       },
     ],
@@ -165,7 +161,7 @@ export default function GaleriePage() {
       {/* HERO */}
       <section className="relative flex min-h-[480px] items-center overflow-hidden bg-[#06265C]">
         <Image
-          src="/images/hotel/hotel3.jpg"
+          src="/images/hotel/hotel3.webp"
           alt="Découverte de Global Hôtel Étena"
           fill
           priority

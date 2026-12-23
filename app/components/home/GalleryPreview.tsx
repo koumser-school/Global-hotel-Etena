@@ -4,32 +4,32 @@ import Link from "next/link";
 
 const galleryImages = [
   {
-    src: "/images/gallerie/galerie.jpg",
+    src: "/images/gallerie/galerie.webp",
     alt: "Vue de l'établissement Global Hôtel Étena",
     title: "Notre établissement",
     className: "md:col-span-2 md:row-span-2",
   },
   {
-    src: "/images/gallerie/galerie1.jpg",
+    src: "/images/gallerie/galerie1.webp",
     alt: "Espace intérieur de l'hôtel",
     title: "Nos espaces",
     className: "",
   },
   {
-    src: "/images/gallerie/galerie3.jpg",
+    src: "/images/gallerie/galerie3.webp",
     alt: "Découverte du Global Hôtel Étena",
     title: "Notre cadre",
     className: "",
   },
   {
-    src: "/images/gallerie/galerie4.jpg",
+    src: "/images/gallerie/galerie4.webp",
     alt: "Un aperçu de l'hôtel",
     title: "Votre séjour",
     className: "",
   },
 
   {
-    src: "/images/gallerie/galerie5.jpg",
+    src: "/images/gallerie/galerie5.webp",
     alt: "Un autre espace du Global Hôtel Étena",
     title: "Notre hospitalité",
     className: "",
